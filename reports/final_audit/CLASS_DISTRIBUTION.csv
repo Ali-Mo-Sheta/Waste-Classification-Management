@@ -1,0 +1,7 @@
+class_id,class_name,images_containing_class,source_object_count,source_instance_percentage,status
+0,BIODEGRADABLE,2287,45395,61.3,measured
+1,CARDBOARD,1502,4696,6.3,measured
+2,GLASS,2684,7809,10.5,measured
+3,METAL,1898,5841,7.9,measured
+4,PAPER,1768,4387,5.9,measured
+5,PLASTIC,1464,5945,8.0,measured

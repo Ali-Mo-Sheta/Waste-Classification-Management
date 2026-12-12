@@ -1,0 +1,12 @@
+seed: 42
+create_splits: false
+stratified: true
+copy_images: true
+convert_labels: true
+supported_image_extensions:
+  - ".jpg"
+  - ".jpeg"
+  - ".png"
+  - ".bmp"
+  - ".tif"
+  - ".tiff"

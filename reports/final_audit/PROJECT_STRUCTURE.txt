@@ -1,0 +1,40 @@
+Repository structure (key paths; generated dataset files omitted from this summary)
+
+README.md
+configs/
+  dataset_quality_decisions.yaml
+  project.yaml
+data/
+  raw/original_dataset/garbage-detection.zip
+  interim/GARBAGE CLASSIFICATION/
+  cleaned/
+  processed/
+  metadata/
+scripts/
+  audit_dataset.py
+  download_dataset.py
+  prepare_dataset.py
+  validate_dataset.py
+src/
+  acquisition/kaggle.py
+  data/audit.py
+  data/preparation.py
+  data/validation.py
+  validation/annotations.py
+reports/
+  REAL_DATASET_AUDIT.md
+  EDA_REPORT.md
+  DATASET_CLASS_MAPPING.md
+  DATA_CLEANING_REPORT.md
+  DATA_PREPARATION_REPORT.md
+  DATA_VALIDATION_REPORT.md
+  DETAILED_ENGINEERING_ACTIVITY_LOG.md
+  FILE_CHANGELOG.md
+  figures/
+  samples/
+  tables/
+tests/
+  test_acquisition.py
+  test_annotations.py
+  test_audit.py
+  test_preparation.py

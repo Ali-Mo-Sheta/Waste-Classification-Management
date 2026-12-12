@@ -1,0 +1,28 @@
+{
+  "source": "https://www.kaggle.com/datasets/viswaprakash1990/garbage-detection",
+  "dataset_id": "viswaprakash1990/garbage-detection",
+  "download_date": "2026-12-12T16:15:34.763104+00:00",
+  "status": "completed",
+  "kaggle_cli_available": true,
+  "kaggle_credentials_present": true,
+  "kaggle_return_code": 0,
+  "error": null,
+  "raw_file_count": 1,
+  "raw_size_bytes": 199963613,
+  "archive": {
+    "exists": true,
+    "size_bytes": 199963613,
+    "sha256": "eadbff8813b43163b6753938a5838f999fcaa7bf8e9cbb97bce606e075763192",
+    "zip_integrity": "passed"
+  },
+  "extracted_file_count": 20929,
+  "inventory": [
+    {
+      "path": "garbage-detection.zip",
+      "size_bytes": 199963613,
+      "sha256": "eadbff8813b43163b6753938a5838f999fcaa7bf8e9cbb97bce606e075763192"
+    }
+  ],
+  "existing_raw_files_preserved": 0,
+  "disk_free_bytes": 17455702016
+}

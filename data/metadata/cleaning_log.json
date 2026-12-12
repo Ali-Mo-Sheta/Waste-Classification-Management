@@ -1,0 +1,232 @@
+{
+  "cleaning_date": "2026-12-12T16:48:54.246191+00:00",
+  "source_root": "/workspaces/Waste-Classification-Management/data/interim/GARBAGE CLASSIFICATION",
+  "status": "completed_pending_manual_review",
+  "operations": [
+    {
+      "operation": "exclude_confirmed_duplicate_image_copies",
+      "count": 21
+    },
+    {
+      "operation": "exclude_invalid_annotation_rows",
+      "count": 17
+    }
+  ],
+  "excluded_samples": [
+    {
+      "path": "train/images/glass4_jpg.rf.8ce0fdf44b993093023df6d51dee15de.jpg",
+      "duplicate_of": "train/images/glass48_jpg.rf.3f05d67abf5ce7da98f1bc78b6a93ebf.jpg",
+      "reason": "Same bottle photograph; retain the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "train/images/paper1664_jpeg.rf.141adb52a7568177f28de95652a4b5f9.jpg",
+      "duplicate_of": "train/images/paper1565_jpeg.rf.c01a02bf3a965fa0fb310eec464a21e1.jpg",
+      "reason": "Same crumpled-paper photograph; retain the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "train/images/plastic563_jpg.rf.28936a7e7bd64e9f4db87cffd55468a4.jpg",
+      "duplicate_of": "train/images/plastic514_jpg.rf.192adedb706887b631fd85954b671f8a.jpg",
+      "reason": "Same arrangement of plastic bags; retain the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "valid/images/biodegradable1064_jpg.rf.995f497902b7570b677d43af6eb6e7e7.jpg",
+      "duplicate_of": "train/images/biodegradable1830_jpeg.rf.b62e40cbfa8a7bd8ba0a27f33865ab47.jpg",
+      "reason": "Same fruit-pile photograph across source splits; keep the train copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "valid/images/biodegradable1153_jpg.rf.110fd524aebdffcd3e74c595c2728495.jpg",
+      "duplicate_of": "valid/images/biodegradable1078_jpg.rf.d95507cc01b0093227c24d65feb242bc.jpg",
+      "reason": "Same avocado photograph; retain the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "valid/images/biodegradable2250_jpeg.rf.812cb60a65d0bc5ec5521ca6a32ca8bc.jpg",
+      "duplicate_of": "valid/images/biodegradable2017_jpeg.rf.2a29353540894a8b124d3aa3444a511e.jpg",
+      "reason": "Same broccoli photograph; retain the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "valid/images/cardboard627_jpg.rf.2115d3492f95bfbacd245a1b0c93c266.jpg",
+      "duplicate_of": "train/images/cardboard287_jpg.rf.94e08cac518cb09db347bc13b7f6e537.jpg",
+      "reason": "Same cardboard-box photograph across source splits; keep the train copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "valid/images/glass705_jpg.rf.5f68c1331c2ef187a4b2f72196dda6cb.jpg",
+      "duplicate_of": "valid/images/glass1259_jpg.rf.1201a28a73aae5bb55e36ed695f530bd.jpg",
+      "reason": "Same glass-jar photograph with minor image variation; retain the canonical copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "valid/images/metal764_jpg.rf.04ebfb22cb7cfa049bc786652823dc22.jpg",
+      "duplicate_of": "valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg",
+      "reason": "Same paired-can composition with edited product colors; retain the canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "valid/images/metal812_jpg.rf.016942cfc11df1f5d5c8ee741a47f871.jpg",
+      "duplicate_of": "train/images/metal73_jpg.rf.706087b23b0016d79903eaa8ec628f23.jpg",
+      "reason": "Same group-of-cans photograph across source splits; keep the train copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "valid/images/metal910_jpg.rf.799355d344c8b694c4014eb789f82eac.jpg",
+      "duplicate_of": "train/images/metal26_jpg.rf.ab59ddfce2b205d33d9d7d14a5b66bd5.jpg",
+      "reason": "Same group-of-cans photograph across source splits; keep the train copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.jpg",
+      "duplicate_of": "train/images/metal834_jpg.rf.6aaf1971af2cff81013a8e5101a14b20.jpg",
+      "reason": "Same paint-can photograph across source splits; keep the train copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/metal1028_jpg.rf.bcd1921de5b9a4df22bbcce4e32344b6.jpg",
+      "duplicate_of": "valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg",
+      "reason": "Same paired-can composition across source splits; keep the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/paper1610_jpeg.rf.a1bdbcd304ab1651a0ab9d7fc5723bc6.jpg",
+      "duplicate_of": "test/images/paper1538_jpeg.rf.e1aecb33c3e0b03011bba2c1ae8729fc.jpg",
+      "reason": "Same crumpled-paper photograph; retain the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/paper1633_jpeg.rf.53ea8bef30bd0b31a7ee45e645237e26.jpg",
+      "duplicate_of": "test/images/paper1597_jpeg.rf.a344aff3f9917ca1c830c9e1ccb5cb58.jpg",
+      "reason": "Same paper-texture photograph; retain the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/paper1649_jpeg.rf.dbd8f20238a0945dfa23b45ca2bc03fb.jpg",
+      "duplicate_of": "test/images/paper1638_jpeg.rf.7075f9962456b5023978bbaa66e86e8d.jpg",
+      "reason": "Same paper-texture photograph with minor image variation; retain the canonical copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/paper1789_jpeg.rf.e5efd33118fa2e3155bbbdac80c9878c.jpg",
+      "duplicate_of": "test/images/paper1491_jpeg.rf.574016715e18e5f92f5bde4288dc76ef.jpg",
+      "reason": "Same crumpled-paper photograph with minor image variation; retain the canonical copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/paper2300_jpg.rf.f935733dabaad3bb86780b11f2c2e1a9.jpg",
+      "duplicate_of": "train/images/paper2287_jpg.rf.3c0130a038674d255ecf685c7205e01c.jpg",
+      "reason": "Same food-brochure photograph across source splits; keep the train copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/paper850_jpeg.rf.9578c9dcaf437c287ab5bc6d3ffb3cde.jpg",
+      "duplicate_of": "test/images/paper1804_jpeg.rf.76ad580a915eb5cd3238fb8c04d3722f.jpg",
+      "reason": "Same white-paper texture photograph; retain the canonical copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/paper899_jpg.rf.999e71699de641259b065666937e6c54.jpg",
+      "duplicate_of": "test/images/paper1124_jpg.rf.2c376d76614c337a21968137bd72f755.jpg",
+      "reason": "Same foam-cup photograph; retain the reviewed canonical image.",
+      "decision": "excluded_confirmed_duplicate_image"
+    },
+    {
+      "path": "test/images/plastic130_jpg.rf.9fee68bd7e84a04bc2ce2c8857ef824d.jpg",
+      "duplicate_of": "train/images/plastic1058_jpg.rf.6e5b6c9bdfcc525300eb015f339af550.jpg",
+      "reason": "Same plastic-bottle photograph across source splits; keep the train copy.",
+      "decision": "excluded_confirmed_duplicate_image"
+    }
+  ],
+  "repaired_samples": [],
+  "manual_review_samples": [
+    {
+      "path_a": "train/images/glass48_jpg.rf.3f05d67abf5ce7da98f1bc78b6a93ebf.jpg",
+      "path_b": "train/images/glass4_jpg.rf.8ce0fdf44b993093023df6d51dee15de.jpg",
+      "reason": "Same bottle photograph; retain the reviewed canonical image."
+    },
+    {
+      "path_a": "train/images/paper1565_jpeg.rf.c01a02bf3a965fa0fb310eec464a21e1.jpg",
+      "path_b": "train/images/paper1664_jpeg.rf.141adb52a7568177f28de95652a4b5f9.jpg",
+      "reason": "Same crumpled-paper photograph; retain the reviewed canonical image."
+    },
+    {
+      "path_a": "train/images/plastic514_jpg.rf.192adedb706887b631fd85954b671f8a.jpg",
+      "path_b": "train/images/plastic563_jpg.rf.28936a7e7bd64e9f4db87cffd55468a4.jpg",
+      "reason": "Same arrangement of plastic bags; retain the reviewed canonical image."
+    },
+    {
+      "path_a": "train/images/biodegradable1830_jpeg.rf.b62e40cbfa8a7bd8ba0a27f33865ab47.jpg",
+      "path_b": "valid/images/biodegradable1064_jpg.rf.995f497902b7570b677d43af6eb6e7e7.jpg",
+      "reason": "Same fruit-pile photograph across source splits; keep the train copy."
+    },
+    {
+      "path_a": "valid/images/biodegradable1078_jpg.rf.d95507cc01b0093227c24d65feb242bc.jpg",
+      "path_b": "valid/images/biodegradable1153_jpg.rf.110fd524aebdffcd3e74c595c2728495.jpg",
+      "reason": "Same avocado photograph; retain the reviewed canonical image."
+    },
+    {
+      "path_a": "valid/images/biodegradable2017_jpeg.rf.2a29353540894a8b124d3aa3444a511e.jpg",
+      "path_b": "valid/images/biodegradable2250_jpeg.rf.812cb60a65d0bc5ec5521ca6a32ca8bc.jpg",
+      "reason": "Same broccoli photograph; retain the reviewed canonical image."
+    },
+    {
+      "path_a": "train/images/cardboard287_jpg.rf.94e08cac518cb09db347bc13b7f6e537.jpg",
+      "path_b": "valid/images/cardboard627_jpg.rf.2115d3492f95bfbacd245a1b0c93c266.jpg",
+      "reason": "Same cardboard-box photograph across source splits; keep the train copy."
+    },
+    {
+      "path_a": "valid/images/glass1259_jpg.rf.1201a28a73aae5bb55e36ed695f530bd.jpg",
+      "path_b": "valid/images/glass705_jpg.rf.5f68c1331c2ef187a4b2f72196dda6cb.jpg",
+      "reason": "Same glass-jar photograph with minor image variation; retain the canonical copy."
+    },
+    {
+      "path_a": "valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg",
+      "path_b": "valid/images/metal764_jpg.rf.04ebfb22cb7cfa049bc786652823dc22.jpg",
+      "reason": "Same paired-can composition with edited product colors; retain the canonical image."
+    },
+    {
+      "path_a": "train/images/metal73_jpg.rf.706087b23b0016d79903eaa8ec628f23.jpg",
+      "path_b": "valid/images/metal812_jpg.rf.016942cfc11df1f5d5c8ee741a47f871.jpg",
+      "reason": "Same group-of-cans photograph across source splits; keep the train copy."
+    },
+    {
+      "path_a": "train/images/metal26_jpg.rf.ab59ddfce2b205d33d9d7d14a5b66bd5.jpg",
+      "path_b": "valid/images/metal910_jpg.rf.799355d344c8b694c4014eb789f82eac.jpg",
+      "reason": "Same group-of-cans photograph across source splits; keep the train copy."
+    },
+    {
+      "path_a": "test/images/metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.jpg",
+      "path_b": "train/images/metal834_jpg.rf.6aaf1971af2cff81013a8e5101a14b20.jpg",
+      "reason": "Same paint-can photograph across source splits; keep the train copy."
+    },
+    {
+      "path_a": "test/images/metal1028_jpg.rf.bcd1921de5b9a4df22bbcce4e32344b6.jpg",
+      "path_b": "valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg",
+      "reason": "Same paired-can composition across source splits; keep the reviewed canonical image."
+    },
+    {
+      "path_a": "test/images/paper1538_jpeg.rf.e1aecb33c3e0b03011bba2c1ae8729fc.jpg",
+      "path_b": "test/images/paper1610_jpeg.rf.a1bdbcd304ab1651a0ab9d7fc5723bc6.jpg",
+      "reason": "Same crumpled-paper photograph; retain the reviewed canonical image."
+    },
+    {
+      "path_a": "test/images/paper2300_jpg.rf.f935733dabaad3bb86780b11f2c2e1a9.jpg",
+      "path_b": "train/images/paper2287_jpg.rf.3c0130a038674d255ecf685c7205e01c.jpg",
+      "reason": "Same food-brochure photograph across source splits; keep the train copy."
+    },
+    {
+      "path_a": "test/images/paper1124_jpg.rf.2c376d76614c337a21968137bd72f755.jpg",
+      "path_b": "test/images/paper899_jpg.rf.999e71699de641259b065666937e6c54.jpg",
+      "reason": "Same foam-cup photograph; retain the reviewed canonical image."
+    },
+    {
+      "path_a": "test/images/plastic130_jpg.rf.9fee68bd7e84a04bc2ce2c8857ef824d.jpg",
+      "path_b": "train/images/plastic1058_jpg.rf.6e5b6c9bdfcc525300eb015f339af550.jpg",
+      "reason": "Same plastic-bottle photograph across source splits; keep the train copy."
+    }
+  ],
+  "source_files_unchanged": true
+}

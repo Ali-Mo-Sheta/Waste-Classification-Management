@@ -1,0 +1,244 @@
+seed: 42
+split_ratios:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+near_duplicate_threshold: 4
+near_duplicate_reviews:
+  - path_a: train/images/biodegradable1471_jpg.rf.c1d07b7aef200a94251cb64c3a4699e8.jpg
+    path_b: train/images/biodegradable31_jpg.rf.88fdb4c2bce127650aca7425631fc5a2.jpg
+    decision: group_only
+    reason: Similar fruit-pile appearance; retain both and keep the pair in one split.
+  - path_a: train/images/glass115_jpg.rf.e3236c1c8015d1798b9559e04ec1349d.jpg
+    path_b: train/images/glass134_jpg.rf.9672f450d52114c501cc253d86429c21.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and scenes; retain both.
+  - path_a: train/images/glass115_jpg.rf.e3236c1c8015d1798b9559e04ec1349d.jpg
+    path_b: train/images/glass155_jpg.rf.b5e1b0f583ff3e06326e3176cc769593.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and scenes; retain both.
+  - path_a: train/images/glass2195_jpg.rf.bcf412caff6315acf6b8c62cf26f3c9e.jpg
+    path_b: train/images/glass2237_jpg.rf.0f003fff9285b739b732dace084729f2.jpg
+    decision: group_only
+    reason: Similar bottle appearance but identity is uncertain; retain both in one split.
+  - path_a: train/images/glass194_jpg.rf.8fb239ae90bdf216797b9173909880de.jpg
+    path_b: train/images/glass2269_jpg.rf.4d46c78a096bbe2b28c97930c8d8fae8.jpg
+    decision: group_only
+    reason: Similar glass imagery but substantially different annotation counts; retain both in one split.
+  - path_a: train/images/glass1382_jpg.rf.2822378500c82af642196ea078464de1.jpg
+    path_b: train/images/glass2699_jpg.rf.49d745987f4719786bd6352850268bb4.jpg
+    decision: distinct_images
+    reason: Different bottle shapes; retain both.
+  - path_a: train/images/glass134_jpg.rf.9672f450d52114c501cc253d86429c21.jpg
+    path_b: train/images/glass2952_jpg.rf.9cbd2b841e04082672ea1d0dcb21a4bf.jpg
+    decision: group_only
+    reason: Similar glass objects but not confirmed as the same photograph; retain both in one split.
+  - path_a: train/images/glass2858_jpg.rf.88751834055e9e17e3131977229ae764.jpg
+    path_b: train/images/glass3078_jpg.rf.dc788e888dbd189329427704c52f006b.jpg
+    decision: group_only
+    reason: Strong visual similarity without confirmed identity; retain both in one split.
+  - path_a: train/images/glass2699_jpg.rf.49d745987f4719786bd6352850268bb4.jpg
+    path_b: train/images/glass31_jpg.rf.57df8fe3b63399076ae482d736ed828e.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and annotations; retain both.
+  - path_a: train/images/glass2879_jpg.rf.e645c288af528476d7877ef0159aa1e5.jpg
+    path_b: train/images/glass373_jpg.rf.4d423bd83b83ef2a848275cb2a31f401.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and scenes; retain both.
+  - path_a: train/images/glass2699_jpg.rf.49d745987f4719786bd6352850268bb4.jpg
+    path_b: train/images/glass3_jpg.rf.434a48584ec38ee1e3f7b97191833c95.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and annotations; retain both.
+  - path_a: train/images/glass31_jpg.rf.57df8fe3b63399076ae482d736ed828e.jpg
+    path_b: train/images/glass3_jpg.rf.434a48584ec38ee1e3f7b97191833c95.jpg
+    decision: distinct_images
+    reason: Visually different green and amber bottles; retain both.
+  - path_a: train/images/glass1382_jpg.rf.2822378500c82af642196ea078464de1.jpg
+    path_b: train/images/glass3_jpg.rf.434a48584ec38ee1e3f7b97191833c95.jpg
+    decision: distinct_images
+    reason: Different bottle shapes; retain both.
+  - path_a: train/images/glass2335_jpg.rf.97fe6896a7bc0b5f6dc86bb0d7d98108.jpg
+    path_b: train/images/glass460_jpg.rf.e3a72639f8ca4ea4cae3223057bf6028.jpg
+    decision: distinct_images
+    reason: Different bottle shapes; retain both.
+  - path_a: train/images/glass48_jpg.rf.3f05d67abf5ce7da98f1bc78b6a93ebf.jpg
+    path_b: train/images/glass4_jpg.rf.8ce0fdf44b993093023df6d51dee15de.jpg
+    decision: duplicate
+    canonical_path: train/images/glass48_jpg.rf.3f05d67abf5ce7da98f1bc78b6a93ebf.jpg
+    reason: Same bottle photograph; retain the reviewed canonical image.
+  - path_a: train/images/paper1545_jpeg.rf.22d52fe9f84b7ec7be4a684cac9515cd.jpg
+    path_b: train/images/paper1655_jpeg.rf.fc28871a4da446b0f243a30b616b8bc8.jpg
+    decision: distinct_images
+    reason: Different paper textures and image structures; retain both.
+  - path_a: train/images/paper1565_jpeg.rf.c01a02bf3a965fa0fb310eec464a21e1.jpg
+    path_b: train/images/paper1664_jpeg.rf.141adb52a7568177f28de95652a4b5f9.jpg
+    decision: duplicate
+    canonical_path: train/images/paper1565_jpeg.rf.c01a02bf3a965fa0fb310eec464a21e1.jpg
+    reason: Same crumpled-paper photograph; retain the reviewed canonical image.
+  - path_a: train/images/glass1384_jpg.rf.ec7e1a12245c2af30ef5b77c8f4e0a96.jpg
+    path_b: train/images/paper950_jpg.rf.4c13367e0747b505bbab951e0fd4663d.jpg
+    decision: distinct_images
+    reason: Different object categories and image content; retain both.
+  - path_a: train/images/glass331_jpg.rf.a6eb8f32772a081f582d349c69d06303.jpg
+    path_b: train/images/paper990_jpg.rf.cb9bb67c2a6c42087416af85f75dd0f2.jpg
+    decision: distinct_images
+    reason: Different object categories and image content; retain both.
+  - path_a: train/images/metal1084_jpg.rf.caa98a24c92b6dd298978616b9f34615.jpg
+    path_b: train/images/plastic247_jpg.rf.123f6d5fd9be3746ca63aeaaaba7951f.jpg
+    decision: distinct_images
+    reason: Different object categories and image content; retain both.
+  - path_a: train/images/plastic514_jpg.rf.192adedb706887b631fd85954b671f8a.jpg
+    path_b: train/images/plastic563_jpg.rf.28936a7e7bd64e9f4db87cffd55468a4.jpg
+    decision: duplicate
+    canonical_path: train/images/plastic514_jpg.rf.192adedb706887b631fd85954b671f8a.jpg
+    reason: Same arrangement of plastic bags; retain the reviewed canonical image.
+  - path_a: train/images/biodegradable1830_jpeg.rf.b62e40cbfa8a7bd8ba0a27f33865ab47.jpg
+    path_b: valid/images/biodegradable1064_jpg.rf.995f497902b7570b677d43af6eb6e7e7.jpg
+    decision: duplicate
+    canonical_path: train/images/biodegradable1830_jpeg.rf.b62e40cbfa8a7bd8ba0a27f33865ab47.jpg
+    reason: Same fruit-pile photograph across source splits; keep the train copy.
+  - path_a: valid/images/biodegradable1078_jpg.rf.d95507cc01b0093227c24d65feb242bc.jpg
+    path_b: valid/images/biodegradable1153_jpg.rf.110fd524aebdffcd3e74c595c2728495.jpg
+    decision: duplicate
+    canonical_path: valid/images/biodegradable1078_jpg.rf.d95507cc01b0093227c24d65feb242bc.jpg
+    reason: Same avocado photograph; retain the reviewed canonical image.
+  - path_a: valid/images/biodegradable2017_jpeg.rf.2a29353540894a8b124d3aa3444a511e.jpg
+    path_b: valid/images/biodegradable2250_jpeg.rf.812cb60a65d0bc5ec5521ca6a32ca8bc.jpg
+    decision: duplicate
+    canonical_path: valid/images/biodegradable2017_jpeg.rf.2a29353540894a8b124d3aa3444a511e.jpg
+    reason: Same broccoli photograph; retain the reviewed canonical image.
+  - path_a: valid/images/cardboard1577_jpg.rf.2019cc95afeed4003792298d7b137e2a.jpg
+    path_b: valid/images/cardboard1799_jpg.rf.6cbd34b5a959ce741458eeeb16304cb2.jpg
+    decision: group_only
+    reason: Near-identical cardboard imagery but exact image identity is unconfirmed; retain both in one split.
+  - path_a: train/images/cardboard287_jpg.rf.94e08cac518cb09db347bc13b7f6e537.jpg
+    path_b: valid/images/cardboard627_jpg.rf.2115d3492f95bfbacd245a1b0c93c266.jpg
+    decision: duplicate
+    canonical_path: train/images/cardboard287_jpg.rf.94e08cac518cb09db347bc13b7f6e537.jpg
+    reason: Same cardboard-box photograph across source splits; keep the train copy.
+  - path_a: train/images/glass1413_jpg.rf.10e7e726e68f6591f4ad084ff28a5432.jpg
+    path_b: valid/images/glass171_jpg.rf.5b3d72b29e7b1bc6e601bb04a5bae0f5.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and backgrounds; retain both.
+  - path_a: train/images/glass2699_jpg.rf.49d745987f4719786bd6352850268bb4.jpg
+    path_b: valid/images/glass1941_jpg.rf.9698a232b897c05b9503db7aed47a05c.jpg
+    decision: distinct_images
+    reason: Different bottle shapes, closures, and class annotations; retain both.
+  - path_a: train/images/glass3_jpg.rf.434a48584ec38ee1e3f7b97191833c95.jpg
+    path_b: valid/images/glass1941_jpg.rf.9698a232b897c05b9503db7aed47a05c.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and annotations; retain both.
+  - path_a: train/images/glass1382_jpg.rf.2822378500c82af642196ea078464de1.jpg
+    path_b: valid/images/glass1941_jpg.rf.9698a232b897c05b9503db7aed47a05c.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and annotations; retain both.
+  - path_a: valid/images/glass2414_jpg.rf.60d5731108394800fdc2d213ddbff53b.jpg
+    path_b: valid/images/glass2565_jpg.rf.cdb6227fef8236d01e49a6b67a3dbac1.jpg
+    decision: group_only
+    reason: Similar glass containers but exact image identity is uncertain; retain both in one split.
+  - path_a: train/images/glass2335_jpg.rf.97fe6896a7bc0b5f6dc86bb0d7d98108.jpg
+    path_b: valid/images/glass270_jpg.rf.3ffb90df11f8bccd7a599edced3403fc.jpg
+    decision: distinct_images
+    reason: Different bottle shapes and colors; retain both.
+  - path_a: train/images/glass357_jpg.rf.93ac68ddb6f905c387ffcadc810b54b0.jpg
+    path_b: valid/images/glass378_jpg.rf.324c6361dc915fdce73ec993417e878d.jpg
+    decision: distinct_images
+    reason: Different branded beer bottles; retain both.
+  - path_a: valid/images/glass1259_jpg.rf.1201a28a73aae5bb55e36ed695f530bd.jpg
+    path_b: valid/images/glass705_jpg.rf.5f68c1331c2ef187a4b2f72196dda6cb.jpg
+    decision: duplicate
+    canonical_path: valid/images/glass1259_jpg.rf.1201a28a73aae5bb55e36ed695f530bd.jpg
+    reason: Same glass-jar photograph with minor image variation; retain the canonical copy.
+  - path_a: train/images/metal939_jpg.rf.bf4220961a2daf276c2a3a171c2f32d7.jpg
+    path_b: valid/images/glass784_jpg.rf.b0075aa01c5d622657cbdbe4fc73ca95.jpg
+    decision: distinct_images
+    reason: Different objects and image content; retain both.
+  - path_a: valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg
+    path_b: valid/images/metal764_jpg.rf.04ebfb22cb7cfa049bc786652823dc22.jpg
+    decision: duplicate
+    canonical_path: valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg
+    reason: Same paired-can composition with edited product colors; retain the canonical image.
+  - path_a: train/images/metal73_jpg.rf.706087b23b0016d79903eaa8ec628f23.jpg
+    path_b: valid/images/metal812_jpg.rf.016942cfc11df1f5d5c8ee741a47f871.jpg
+    decision: duplicate
+    canonical_path: train/images/metal73_jpg.rf.706087b23b0016d79903eaa8ec628f23.jpg
+    reason: Same group-of-cans photograph across source splits; keep the train copy.
+  - path_a: train/images/metal26_jpg.rf.ab59ddfce2b205d33d9d7d14a5b66bd5.jpg
+    path_b: valid/images/metal910_jpg.rf.799355d344c8b694c4014eb789f82eac.jpg
+    decision: duplicate
+    canonical_path: train/images/metal26_jpg.rf.ab59ddfce2b205d33d9d7d14a5b66bd5.jpg
+    reason: Same group-of-cans photograph across source splits; keep the train copy.
+  - path_a: train/images/metal834_jpg.rf.6aaf1971af2cff81013a8e5101a14b20.jpg
+    path_b: test/images/metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.jpg
+    decision: duplicate
+    canonical_path: train/images/metal834_jpg.rf.6aaf1971af2cff81013a8e5101a14b20.jpg
+    reason: Same paint-can photograph across source splits; keep the train copy.
+  - path_a: valid/images/metal764_jpg.rf.04ebfb22cb7cfa049bc786652823dc22.jpg
+    path_b: test/images/metal1028_jpg.rf.bcd1921de5b9a4df22bbcce4e32344b6.jpg
+    decision: group_only
+    reason: Both connect to the reviewed paired-can image group; retain together for split integrity.
+  - path_a: valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg
+    path_b: test/images/metal1028_jpg.rf.bcd1921de5b9a4df22bbcce4e32344b6.jpg
+    decision: duplicate
+    canonical_path: valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg
+    reason: Same paired-can composition across source splits; keep the reviewed canonical image.
+  - path_a: test/images/paper1538_jpeg.rf.e1aecb33c3e0b03011bba2c1ae8729fc.jpg
+    path_b: test/images/paper1610_jpeg.rf.a1bdbcd304ab1651a0ab9d7fc5723bc6.jpg
+    decision: duplicate
+    canonical_path: test/images/paper1538_jpeg.rf.e1aecb33c3e0b03011bba2c1ae8729fc.jpg
+    reason: Same crumpled-paper photograph; retain the reviewed canonical image.
+  - path_a: test/images/paper1597_jpeg.rf.a344aff3f9917ca1c830c9e1ccb5cb58.jpg
+    path_b: test/images/paper1633_jpeg.rf.53ea8bef30bd0b31a7ee45e645237e26.jpg
+    decision: duplicate
+    canonical_path: test/images/paper1597_jpeg.rf.a344aff3f9917ca1c830c9e1ccb5cb58.jpg
+    reason: Same paper-texture photograph; retain the reviewed canonical image.
+  - path_a: test/images/paper1638_jpeg.rf.7075f9962456b5023978bbaa66e86e8d.jpg
+    path_b: test/images/paper1649_jpeg.rf.dbd8f20238a0945dfa23b45ca2bc03fb.jpg
+    decision: duplicate
+    canonical_path: test/images/paper1638_jpeg.rf.7075f9962456b5023978bbaa66e86e8d.jpg
+    reason: Same paper-texture photograph with minor image variation; retain the canonical copy.
+  - path_a: test/images/paper1491_jpeg.rf.574016715e18e5f92f5bde4288dc76ef.jpg
+    path_b: test/images/paper1789_jpeg.rf.e5efd33118fa2e3155bbbdac80c9878c.jpg
+    decision: duplicate
+    canonical_path: test/images/paper1491_jpeg.rf.574016715e18e5f92f5bde4288dc76ef.jpg
+    reason: Same crumpled-paper photograph with minor image variation; retain the canonical copy.
+  - path_a: train/images/paper2287_jpg.rf.3c0130a038674d255ecf685c7205e01c.jpg
+    path_b: test/images/paper2300_jpg.rf.f935733dabaad3bb86780b11f2c2e1a9.jpg
+    decision: duplicate
+    canonical_path: train/images/paper2287_jpg.rf.3c0130a038674d255ecf685c7205e01c.jpg
+    reason: Same food-brochure photograph across source splits; keep the train copy.
+  - path_a: test/images/paper1804_jpeg.rf.76ad580a915eb5cd3238fb8c04d3722f.jpg
+    path_b: test/images/paper850_jpeg.rf.9578c9dcaf437c287ab5bc6d3ffb3cde.jpg
+    decision: duplicate
+    canonical_path: test/images/paper1804_jpeg.rf.76ad580a915eb5cd3238fb8c04d3722f.jpg
+    reason: Same white-paper texture photograph; retain the canonical copy.
+  - path_a: test/images/paper1124_jpg.rf.2c376d76614c337a21968137bd72f755.jpg
+    path_b: test/images/paper899_jpg.rf.999e71699de641259b065666937e6c54.jpg
+    decision: duplicate
+    canonical_path: test/images/paper1124_jpg.rf.2c376d76614c337a21968137bd72f755.jpg
+    reason: Same foam-cup photograph; retain the reviewed canonical image.
+  - path_a: test/images/paper1128_jpg.rf.e4fb03e4295744ae8f348d29baf18ad0.jpg
+    path_b: test/images/paper922_jpg.rf.3640774a80015258dca5f7b875bb3637.jpg
+    decision: distinct_images
+    reason: Different cup shapes and image framing; retain both.
+  - path_a: test/images/paper1070_jpg.rf.b16489583f33c0689df8c618e76f4644.jpg
+    path_b: test/images/paper972_jpg.rf.192fdb82f746a8b1b26751c3bdb84eb2.jpg
+    decision: distinct_images
+    reason: Different foam-container shapes and proportions; retain both.
+  - path_a: train/images/glass11_jpg.rf.26900a3ccb008f827b15845fbc8c4c4d.jpg
+    path_b: test/images/plastic1100_jpg.rf.9af6ba9019b43b0985dc351e66d38338.jpg
+    decision: distinct_images
+    reason: Different object categories and image content; retain both.
+  - path_a: train/images/plastic1058_jpg.rf.6e5b6c9bdfcc525300eb015f339af550.jpg
+    path_b: test/images/plastic130_jpg.rf.9fee68bd7e84a04bc2ce2c8857ef824d.jpg
+    decision: duplicate
+    canonical_path: train/images/plastic1058_jpg.rf.6e5b6c9bdfcc525300eb015f339af550.jpg
+    reason: Same plastic-bottle photograph across source splits; keep the train copy.
+  - path_a: test/images/plastic1065_jpg.rf.02d4099b0ef672bb9937195616b1eac5.jpg
+    path_b: test/images/plastic162_jpg.rf.e9665971246e8d443058f4864c7c79e9.jpg
+    decision: group_only
+    reason: Similar transparent-bottle photographs but exact identity is uncertain; retain both in one split.
+  - path_a: train/images/metal321_jpg.rf.802889604609a4a19f0fcd34e814fe78.jpg
+    path_b: test/images/plastic477_jpg.rf.0e5cf5f0aa12b659ceb0d9dff33edc8a.jpg
+    decision: distinct_images
+    reason: Different objects and image content; retain both.

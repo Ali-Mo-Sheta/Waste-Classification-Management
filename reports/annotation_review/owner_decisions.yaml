@@ -1,0 +1,268 @@
+instructions: Do not change source data. Review each comparison, then set owner_decision
+  to approve_recommendation, select_a, select_b, or require_reannotation. If approving
+  a prefer_a/prefer_b recommendation, set approved_annotation_source to source_label_a/source_label_b
+  accordingly. A human_review recommendation must not be approved without selecting
+  a label source or requiring reannotation. Keep pending unless explicitly decided
+  by the project owner.
+allowed_owner_decisions:
+- pending
+- approve_recommendation
+- select_a
+- select_b
+- require_reannotation
+cases:
+- conflict_id: AC-01
+  source_image_a: train/images/glass48_jpg.rf.3f05d67abf5ce7da98f1bc78b6a93ebf.jpg
+  source_label_a: train/labels/glass48_jpg.rf.3f05d67abf5ce7da98f1bc78b6a93ebf.txt
+  source_image_b: train/images/glass4_jpg.rf.8ce0fdf44b993093023df6d51dee15de.jpg
+  source_label_b: train/labels/glass4_jpg.rf.8ce0fdf44b993093023df6d51dee15de.txt
+  comparison_image: comparisons/AC-01_comparison.jpg
+  recommendation: prefer_a
+  recommendation_rationale: A and B cover the same bottle. Their top edges are nearly
+    identical, while A's lower edge ends closer to the visible bottle boundary; the
+    difference is only a few pixels.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-02
+  source_image_a: train/images/paper1565_jpeg.rf.c01a02bf3a965fa0fb310eec464a21e1.jpg
+  source_label_a: train/labels/paper1565_jpeg.rf.c01a02bf3a965fa0fb310eec464a21e1.txt
+  source_image_b: train/images/paper1664_jpeg.rf.141adb52a7568177f28de95652a4b5f9.jpg
+  source_label_b: train/labels/paper1664_jpeg.rf.141adb52a7568177f28de95652a4b5f9.txt
+  comparison_image: comparisons/AC-02_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Both boxes cover the same broad crumpled-paper region
+    and differ only modestly in placement. The rendered comparison does not show a
+    defensible clear winner.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-03
+  source_image_a: train/images/plastic514_jpg.rf.192adedb706887b631fd85954b671f8a.jpg
+  source_label_a: train/labels/plastic514_jpg.rf.192adedb706887b631fd85954b671f8a.txt
+  source_image_b: train/images/plastic563_jpg.rf.28936a7e7bd64e9f4db87cffd55468a4.jpg
+  source_label_b: train/labels/plastic563_jpg.rf.28936a7e7bd64e9f4db87cffd55468a4.txt
+  comparison_image: comparisons/AC-03_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Three of six boxes match exactly; the remaining three
+    have small edge shifts around bags. The bag boundaries are irregular and the overlay
+    does not establish which extent is intended.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-04
+  source_image_a: train/images/biodegradable1830_jpeg.rf.b62e40cbfa8a7bd8ba0a27f33865ab47.jpg
+  source_label_a: train/labels/biodegradable1830_jpeg.rf.b62e40cbfa8a7bd8ba0a27f33865ab47.txt
+  source_image_b: valid/images/biodegradable1064_jpg.rf.995f497902b7570b677d43af6eb6e7e7.jpg
+  source_label_b: valid/labels/biodegradable1064_jpg.rf.995f497902b7570b677d43af6eb6e7e7.txt
+  comparison_image: comparisons/AC-04_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: The pair differs across a dense 81-versus-77 fruit annotation
+    set. Numerous overlapping boxes make object-by-object correspondence uncertain;
+    review the original labels and full-resolution images.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-05
+  source_image_a: valid/images/biodegradable1078_jpg.rf.d95507cc01b0093227c24d65feb242bc.jpg
+  source_label_a: valid/labels/biodegradable1078_jpg.rf.d95507cc01b0093227c24d65feb242bc.txt
+  source_image_b: valid/images/biodegradable1153_jpg.rf.110fd524aebdffcd3e74c595c2728495.jpg
+  source_label_b: valid/labels/biodegradable1153_jpg.rf.110fd524aebdffcd3e74c595c2728495.txt
+  comparison_image: comparisons/AC-05_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Both single boxes surround the same avocado and differ
+    slightly in position and size. The small silhouette-edge differences are not decisive
+    at the available image resolution.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-06
+  source_image_a: valid/images/biodegradable2017_jpeg.rf.2a29353540894a8b124d3aa3444a511e.jpg
+  source_label_a: valid/labels/biodegradable2017_jpeg.rf.2a29353540894a8b124d3aa3444a511e.txt
+  source_image_b: valid/images/biodegradable2250_jpeg.rf.812cb60a65d0bc5ec5521ca6a32ca8bc.jpg
+  source_label_b: valid/labels/biodegradable2250_jpeg.rf.812cb60a65d0bc5ec5521ca6a32ca8bc.txt
+  comparison_image: comparisons/AC-06_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: The broccoli pair has 12 versus 15 boxes with overlapping,
+    differently grouped regions. Object-level coverage cannot be reliably reconciled
+    from these overlays alone.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-07
+  source_image_a: train/images/cardboard287_jpg.rf.94e08cac518cb09db347bc13b7f6e537.jpg
+  source_label_a: train/labels/cardboard287_jpg.rf.94e08cac518cb09db347bc13b7f6e537.txt
+  source_image_b: valid/images/cardboard627_jpg.rf.2115d3492f95bfbacd245a1b0c93c266.jpg
+  source_label_b: valid/labels/cardboard627_jpg.rf.2115d3492f95bfbacd245a1b0c93c266.txt
+  comparison_image: comparisons/AC-07_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Both files contain three large CARDBOARD boxes over the
+    same box arrangement, with small boundary shifts. The apparent overlaps make the
+    intended individual-object boundaries ambiguous.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-08
+  source_image_a: valid/images/glass1259_jpg.rf.1201a28a73aae5bb55e36ed695f530bd.jpg
+  source_label_a: valid/labels/glass1259_jpg.rf.1201a28a73aae5bb55e36ed695f530bd.txt
+  source_image_b: valid/images/glass705_jpg.rf.5f68c1331c2ef187a4b2f72196dda6cb.jpg
+  source_label_b: valid/labels/glass705_jpg.rf.5f68c1331c2ef187a4b2f72196dda6cb.txt
+  comparison_image: comparisons/AC-08_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Both single GLASS boxes cover the same jar. The size difference
+    is small and the thin, reflective jar edge does not establish which box better
+    follows the intended boundary.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-09
+  source_image_a: valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg
+  source_label_a: valid/labels/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.txt
+  source_image_b: valid/images/metal764_jpg.rf.04ebfb22cb7cfa049bc786652823dc22.jpg
+  source_label_b: valid/labels/metal764_jpg.rf.04ebfb22cb7cfa049bc786652823dc22.txt
+  comparison_image: comparisons/AC-09_comparison.jpg
+  recommendation: prefer_a
+  recommendation_rationale: Both versions identify the same two METAL cans. A's boxes
+    are slightly tighter around the visible can silhouettes, while B extends farther
+    into background; this remains a recommendation, not approval.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-10
+  source_image_a: train/images/metal73_jpg.rf.706087b23b0016d79903eaa8ec628f23.jpg
+  source_label_a: train/labels/metal73_jpg.rf.706087b23b0016d79903eaa8ec628f23.txt
+  source_image_b: valid/images/metal812_jpg.rf.016942cfc11df1f5d5c8ee741a47f871.jpg
+  source_label_b: valid/labels/metal812_jpg.rf.016942cfc11df1f5d5c8ee741a47f871.txt
+  comparison_image: comparisons/AC-10_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Both files contain five METAL boxes over a three-can composition.
+    Several boxes overlap, and the overlay does not make the intended object grouping
+    clear enough to select one annotation set.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-11
+  source_image_a: train/images/metal26_jpg.rf.ab59ddfce2b205d33d9d7d14a5b66bd5.jpg
+  source_label_a: train/labels/metal26_jpg.rf.ab59ddfce2b205d33d9d7d14a5b66bd5.txt
+  source_image_b: valid/images/metal910_jpg.rf.799355d344c8b694c4014eb789f82eac.jpg
+  source_label_b: valid/labels/metal910_jpg.rf.799355d344c8b694c4014eb789f82eac.txt
+  comparison_image: comparisons/AC-11_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Both files contain six METAL boxes over the same six-can
+    arrangement, but every box shifts slightly. No consistent visual advantage is
+    clear across the full set.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-12
+  source_image_a: test/images/metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.jpg
+  source_label_a: test/labels/metal100_jpg.rf.8605f3d87c15f6f37575fa2907d5bc6c.txt
+  source_image_b: train/images/metal834_jpg.rf.6aaf1971af2cff81013a8e5101a14b20.jpg
+  source_label_b: train/labels/metal834_jpg.rf.6aaf1971af2cff81013a8e5101a14b20.txt
+  comparison_image: comparisons/AC-12_comparison.jpg
+  recommendation: prefer_b
+  recommendation_rationale: The image shows a detached lid above an open can body.
+    B labels those two separated visible objects; A contains those regions plus an
+    additional large box enclosing both, which duplicates their coverage.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-13
+  source_image_a: test/images/metal1028_jpg.rf.bcd1921de5b9a4df22bbcce4e32344b6.jpg
+  source_label_a: test/labels/metal1028_jpg.rf.bcd1921de5b9a4df22bbcce4e32344b6.txt
+  source_image_b: valid/images/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.jpg
+  source_label_b: valid/labels/metal708_jpg.rf.fab11a793baab3e9338a198db3b25198.txt
+  comparison_image: comparisons/AC-13_comparison.jpg
+  recommendation: prefer_a
+  recommendation_rationale: Both files identify the two visible METAL cans. A's boxes
+    end closer to the visible can boundaries; B extends farther beyond the objects.
+    The source pair includes a color-edited image, so confirm before approval.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-14
+  source_image_a: test/images/paper1538_jpeg.rf.e1aecb33c3e0b03011bba2c1ae8729fc.jpg
+  source_label_a: test/labels/paper1538_jpeg.rf.e1aecb33c3e0b03011bba2c1ae8729fc.txt
+  source_image_b: test/images/paper1610_jpeg.rf.a1bdbcd304ab1651a0ab9d7fc5723bc6.jpg
+  source_label_b: test/labels/paper1610_jpeg.rf.a1bdbcd304ab1651a0ab9d7fc5723bc6.txt
+  comparison_image: comparisons/AC-14_comparison.jpg
+  recommendation: prefer_a
+  recommendation_rationale: Both single PAPER boxes surround the same crumpled-paper
+    item. A's smaller box follows the visible paper more closely; B extends farther
+    into the surrounding white background.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-15
+  source_image_a: test/images/paper2300_jpg.rf.f935733dabaad3bb86780b11f2c2e1a9.jpg
+  source_label_a: test/labels/paper2300_jpg.rf.f935733dabaad3bb86780b11f2c2e1a9.txt
+  source_image_b: train/images/paper2287_jpg.rf.3c0130a038674d255ecf685c7205e01c.jpg
+  source_label_b: train/labels/paper2287_jpg.rf.3c0130a038674d255ecf685c7205e01c.txt
+  comparison_image: comparisons/AC-15_comparison.jpg
+  recommendation: prefer_a
+  recommendation_rationale: Both single PAPER boxes cover the same brochure. A includes
+    more of the visible upper edge while their lower edges are essentially aligned;
+    the visual evidence slightly favors A.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-16
+  source_image_a: test/images/paper1124_jpg.rf.2c376d76614c337a21968137bd72f755.jpg
+  source_label_a: test/labels/paper1124_jpg.rf.2c376d76614c337a21968137bd72f755.txt
+  source_image_b: test/images/paper899_jpg.rf.999e71699de641259b065666937e6c54.jpg
+  source_label_b: test/labels/paper899_jpg.rf.999e71699de641259b065666937e6c54.txt
+  comparison_image: comparisons/AC-16_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Both files have two PAPER boxes for the two foam cups,
+    with small shifts on both instances. The isolated cup edges on white backgrounds
+    do not clearly favor either annotation.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''
+- conflict_id: AC-17
+  source_image_a: test/images/plastic130_jpg.rf.9fee68bd7e84a04bc2ce2c8857ef824d.jpg
+  source_label_a: test/labels/plastic130_jpg.rf.9fee68bd7e84a04bc2ce2c8857ef824d.txt
+  source_image_b: train/images/plastic1058_jpg.rf.6e5b6c9bdfcc525300eb015f339af550.jpg
+  source_label_b: train/labels/plastic1058_jpg.rf.6e5b6c9bdfcc525300eb015f339af550.txt
+  comparison_image: comparisons/AC-17_comparison.jpg
+  recommendation: human_review
+  recommendation_rationale: Both files contain a bottle box and a separate cap box.
+    The two versions differ by only a few pixels, and the white bottle edge is low-contrast,
+    so human review is needed.
+  owner_decision: pending
+  approved_annotation_source: null
+  decision_reason: ''
+  reviewer: ''
+  reviewed_at: ''

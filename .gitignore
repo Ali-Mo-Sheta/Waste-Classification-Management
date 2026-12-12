@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+data/raw/*
+data/interim/*
+data/processed/*
+# Dataset metadata is retained only when small and independently auditable.
+data/metadata/*.csv
+data/metadata/*.parquet
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.log
+
+reports/figures/*
+reports/tables/*
+.env
+.env.*
+*.pth
+*.pt
+*.onnx
+runs/

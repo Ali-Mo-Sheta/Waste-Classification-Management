@@ -1,0 +1,743 @@
+{
+  "source_root": "/workspaces/Waste-Classification-Management/data/interim/GARBAGE CLASSIFICATION",
+  "near_duplicate_threshold": 4,
+  "dataset_yaml": "data.yaml",
+  "source_yaml_split_paths": {
+    "train": {
+      "declared": "../train/images",
+      "resolved_exists": false,
+      "resolved_path": "/workspaces/Waste-Classification-Management/data/interim/train/images"
+    },
+    "val": {
+      "declared": "../valid/images",
+      "resolved_exists": false,
+      "resolved_path": "/workspaces/Waste-Classification-Management/data/interim/valid/images"
+    },
+    "test": {
+      "declared": "../test/images",
+      "resolved_exists": false,
+      "resolved_path": "/workspaces/Waste-Classification-Management/data/interim/test/images"
+    }
+  },
+  "class_mapping": [
+    {
+      "class_id": 0,
+      "class_name": "BIODEGRADABLE"
+    },
+    {
+      "class_id": 1,
+      "class_name": "CARDBOARD"
+    },
+    {
+      "class_id": 2,
+      "class_name": "GLASS"
+    },
+    {
+      "class_id": 3,
+      "class_name": "METAL"
+    },
+    {
+      "class_id": 4,
+      "class_name": "PAPER"
+    },
+    {
+      "class_id": 5,
+      "class_name": "PLASTIC"
+    }
+  ],
+  "source_license": "CC BY 4.0",
+  "counts": {
+    "source_files": 20929,
+    "images": 10464,
+    "decoded_images": 10464,
+    "corrupt_images": 0,
+    "labels": 10464,
+    "valid_boxes": 74073,
+    "invalid_annotation_lines": 17,
+    "missing_labels": 0,
+    "empty_labels": 0,
+    "orphan_labels": 0,
+    "duplicate_image_stems": 0,
+    "exact_duplicate_image_pairs": 0,
+    "cross_split_exact_duplicate_pairs": 0,
+    "near_duplicate_pairs": 54,
+    "cross_split_near_duplicate_pairs": 18,
+    "duplicate_annotation_rows": 0,
+    "duplicate_label_file_groups": 68,
+    "multi_class_images": 1066
+  },
+  "split_counts": {
+    "train": {
+      "images": 7324,
+      "labels": 7324,
+      "missing_labels": 0,
+      "empty_labels": 0,
+      "orphan_labels": 0,
+      "corrupt_images": 0,
+      "invalid_annotations": 10,
+      "valid_boxes": 51601,
+      "images_with_objects": 7324,
+      "multi_class_images": 741
+    },
+    "val": {
+      "images": 2098,
+      "labels": 2098,
+      "missing_labels": 0,
+      "empty_labels": 0,
+      "orphan_labels": 0,
+      "corrupt_images": 0,
+      "invalid_annotations": 6,
+      "valid_boxes": 18910,
+      "images_with_objects": 2098,
+      "multi_class_images": 307
+    },
+    "test": {
+      "images": 1042,
+      "labels": 1042,
+      "missing_labels": 0,
+      "empty_labels": 0,
+      "orphan_labels": 0,
+      "corrupt_images": 0,
+      "invalid_annotations": 1,
+      "valid_boxes": 3562,
+      "images_with_objects": 1042,
+      "multi_class_images": 18
+    }
+  },
+  "file_extension_counts": {
+    ".jpg": 10464,
+    ".txt": 10464,
+    ".yaml": 1
+  },
+  "image_format_counts": {
+    "JPEG": 10464
+  },
+  "image_dimensions": {
+    "unique_dimensions": 1,
+    "most_common": [
+      {
+        "dimensions": "416x416",
+        "images": 10464
+      }
+    ]
+  },
+  "image_statistics": {
+    "file_size_bytes": {
+      "count": 10464,
+      "min": 4188,
+      "median": 16569.5,
+      "mean": 19151.321769877675,
+      "max": 67006
+    },
+    "width_pixels": {
+      "count": 10464,
+      "min": 416,
+      "median": 416.0,
+      "mean": 416.0,
+      "max": 416
+    },
+    "height_pixels": {
+      "count": 10464,
+      "min": 416,
+      "median": 416.0,
+      "mean": 416.0,
+      "max": 416
+    },
+    "aspect_ratio": {
+      "count": 10464,
+      "min": 1.0,
+      "median": 1.0,
+      "mean": 1.0,
+      "max": 1.0
+    }
+  },
+  "box_statistics": {
+    "width_normalized": {
+      "count": 74073,
+      "min": 0.003605769230769231,
+      "median": 0.1346153846153846,
+      "mean": 0.23020155727354202,
+      "max": 1.0
+    },
+    "height_normalized": {
+      "count": 74073,
+      "min": 0.003605769230769231,
+      "median": 0.1466346153846154,
+      "mean": 0.2461801585546067,
+      "max": 1.0
+    },
+    "area_normalized": {
+      "count": 74073,
+      "min": 2.311390532544379e-05,
+      "median": 0.0199010724852071,
+      "mean": 0.09990975626675941,
+      "max": 0.995198086168639
+    },
+    "objects_per_image": {
+      "1": 5082,
+      "2": 1570,
+      "3": 709,
+      "4": 485,
+      "5": 275,
+      "6": 333,
+      "7": 167,
+      "8": 198,
+      "9": 102,
+      "10": 159,
+      "11": 93,
+      "12": 123,
+      "13": 54,
+      "14": 72,
+      "15": 47,
+      "16": 47,
+      "17": 42,
+      "18": 35,
+      "19": 30,
+      "20": 40,
+      "21": 33,
+      "22": 32,
+      "23": 30,
+      "24": 39,
+      "25": 25,
+      "26": 18,
+      "27": 23,
+      "28": 18,
+      "29": 22,
+      "30": 16,
+      "31": 13,
+      "32": 20,
+      "33": 20,
+      "34": 13,
+      "35": 10,
+      "36": 20,
+      "37": 13,
+      "38": 17,
+      "39": 10,
+      "40": 17,
+      "41": 10,
+      "42": 13,
+      "43": 9,
+      "44": 10,
+      "45": 15,
+      "46": 13,
+      "47": 8,
+      "48": 5,
+      "49": 4,
+      "50": 8,
+      "51": 4,
+      "52": 6,
+      "53": 6,
+      "54": 7,
+      "55": 6,
+      "56": 6,
+      "57": 11,
+      "58": 8,
+      "59": 5,
+      "60": 13,
+      "61": 5,
+      "62": 7,
+      "63": 9,
+      "64": 2,
+      "65": 6,
+      "66": 7,
+      "67": 3,
+      "68": 5,
+      "69": 3,
+      "70": 6,
+      "71": 1,
+      "72": 1,
+      "73": 2,
+      "74": 4,
+      "75": 3,
+      "76": 2,
+      "77": 4,
+      "78": 4,
+      "79": 5,
+      "80": 2,
+      "81": 4,
+      "82": 4,
+      "83": 8,
+      "84": 4,
+      "85": 2,
+      "86": 3,
+      "87": 1,
+      "88": 5,
+      "89": 3,
+      "90": 2,
+      "91": 5,
+      "92": 3,
+      "93": 2,
+      "95": 4,
+      "96": 1,
+      "97": 1,
+      "98": 3,
+      "100": 2,
+      "101": 1,
+      "102": 1,
+      "103": 2,
+      "104": 2,
+      "106": 1,
+      "107": 2,
+      "109": 1,
+      "110": 2,
+      "111": 1,
+      "112": 2,
+      "114": 1,
+      "115": 1,
+      "116": 1,
+      "117": 1,
+      "119": 1,
+      "120": 4,
+      "121": 2,
+      "124": 1,
+      "125": 1,
+      "128": 1,
+      "129": 1,
+      "130": 1,
+      "133": 1,
+      "134": 3,
+      "135": 2,
+      "136": 2,
+      "143": 1,
+      "145": 1,
+      "147": 2,
+      "152": 2,
+      "153": 1,
+      "154": 1,
+      "155": 2,
+      "160": 1,
+      "164": 1,
+      "165": 1,
+      "167": 1,
+      "168": 2,
+      "169": 1,
+      "174": 1,
+      "178": 1,
+      "181": 1,
+      "183": 1,
+      "186": 3,
+      "187": 1,
+      "190": 1,
+      "191": 1,
+      "192": 1,
+      "195": 2,
+      "196": 1,
+      "200": 2,
+      "202": 1,
+      "208": 1,
+      "211": 1,
+      "213": 1,
+      "214": 1,
+      "222": 1,
+      "227": 1,
+      "229": 1,
+      "233": 1,
+      "245": 1,
+      "271": 1,
+      "293": 1,
+      "311": 1,
+      "320": 1,
+      "358": 1
+    }
+  },
+  "class_distribution": [
+    {
+      "class_id": 0,
+      "class_name": "BIODEGRADABLE",
+      "instances": 45395,
+      "images": 2287,
+      "instance_share": 0.6128413862000999
+    },
+    {
+      "class_id": 1,
+      "class_name": "CARDBOARD",
+      "instances": 4696,
+      "images": 1502,
+      "instance_share": 0.0633969192553292
+    },
+    {
+      "class_id": 2,
+      "class_name": "GLASS",
+      "instances": 7809,
+      "images": 2684,
+      "instance_share": 0.10542302863391519
+    },
+    {
+      "class_id": 3,
+      "class_name": "METAL",
+      "instances": 5841,
+      "images": 1898,
+      "instance_share": 0.07885464339232919
+    },
+    {
+      "class_id": 4,
+      "class_name": "PAPER",
+      "instances": 4387,
+      "images": 1768,
+      "instance_share": 0.05922535876770213
+    },
+    {
+      "class_id": 5,
+      "class_name": "PLASTIC",
+      "instances": 5945,
+      "images": 1464,
+      "instance_share": 0.08025866375062439
+    }
+  ],
+  "split_class_distribution": {
+    "train": {
+      "0": {
+        "class_name": "BIODEGRADABLE",
+        "instances": 31714,
+        "images": 1603
+      },
+      "1": {
+        "class_name": "CARDBOARD",
+        "instances": 3385,
+        "images": 1053
+      },
+      "2": {
+        "class_name": "GLASS",
+        "instances": 5429,
+        "images": 1879
+      },
+      "3": {
+        "class_name": "METAL",
+        "instances": 3948,
+        "images": 1328
+      },
+      "4": {
+        "class_name": "PAPER",
+        "instances": 2979,
+        "images": 1238
+      },
+      "5": {
+        "class_name": "PLASTIC",
+        "instances": 4146,
+        "images": 1019
+      }
+    },
+    "val": {
+      "0": {
+        "class_name": "BIODEGRADABLE",
+        "instances": 13632,
+        "images": 676
+      },
+      "1": {
+        "class_name": "CARDBOARD",
+        "instances": 1291,
+        "images": 438
+      },
+      "2": {
+        "class_name": "GLASS",
+        "instances": 2380,
+        "images": 805
+      },
+      "3": {
+        "class_name": "METAL",
+        "instances": 1360,
+        "images": 398
+      },
+      "4": {
+        "class_name": "PAPER",
+        "instances": 33,
+        "images": 15
+      },
+      "5": {
+        "class_name": "PLASTIC",
+        "instances": 214,
+        "images": 91
+      }
+    },
+    "test": {
+      "0": {
+        "class_name": "BIODEGRADABLE",
+        "instances": 49,
+        "images": 8
+      },
+      "1": {
+        "class_name": "CARDBOARD",
+        "instances": 20,
+        "images": 11
+      },
+      "2": {
+        "class_name": "GLASS",
+        "instances": 0,
+        "images": 0
+      },
+      "3": {
+        "class_name": "METAL",
+        "instances": 533,
+        "images": 172
+      },
+      "4": {
+        "class_name": "PAPER",
+        "instances": 1375,
+        "images": 515
+      },
+      "5": {
+        "class_name": "PLASTIC",
+        "instances": 1585,
+        "images": 354
+      }
+    }
+  },
+  "class_cooccurrence": [
+    {
+      "class_a_id": 0,
+      "class_a": "BIODEGRADABLE",
+      "class_b_id": 1,
+      "class_b": "CARDBOARD",
+      "images": 31
+    },
+    {
+      "class_a_id": 0,
+      "class_a": "BIODEGRADABLE",
+      "class_b_id": 2,
+      "class_b": "GLASS",
+      "images": 67
+    },
+    {
+      "class_a_id": 0,
+      "class_a": "BIODEGRADABLE",
+      "class_b_id": 3,
+      "class_b": "METAL",
+      "images": 93
+    },
+    {
+      "class_a_id": 0,
+      "class_a": "BIODEGRADABLE",
+      "class_b_id": 4,
+      "class_b": "PAPER",
+      "images": 28
+    },
+    {
+      "class_a_id": 0,
+      "class_a": "BIODEGRADABLE",
+      "class_b_id": 5,
+      "class_b": "PLASTIC",
+      "images": 30
+    },
+    {
+      "class_a_id": 1,
+      "class_a": "CARDBOARD",
+      "class_b_id": 2,
+      "class_b": "GLASS",
+      "images": 10
+    },
+    {
+      "class_a_id": 1,
+      "class_a": "CARDBOARD",
+      "class_b_id": 3,
+      "class_b": "METAL",
+      "images": 9
+    },
+    {
+      "class_a_id": 1,
+      "class_a": "CARDBOARD",
+      "class_b_id": 4,
+      "class_b": "PAPER",
+      "images": 26
+    },
+    {
+      "class_a_id": 1,
+      "class_a": "CARDBOARD",
+      "class_b_id": 5,
+      "class_b": "PLASTIC",
+      "images": 15
+    },
+    {
+      "class_a_id": 2,
+      "class_a": "GLASS",
+      "class_b_id": 3,
+      "class_b": "METAL",
+      "images": 587
+    },
+    {
+      "class_a_id": 2,
+      "class_a": "GLASS",
+      "class_b_id": 4,
+      "class_b": "PAPER",
+      "images": 7
+    },
+    {
+      "class_a_id": 2,
+      "class_a": "GLASS",
+      "class_b_id": 5,
+      "class_b": "PLASTIC",
+      "images": 259
+    },
+    {
+      "class_a_id": 3,
+      "class_a": "METAL",
+      "class_b_id": 4,
+      "class_b": "PAPER",
+      "images": 8
+    },
+    {
+      "class_a_id": 3,
+      "class_a": "METAL",
+      "class_b_id": 5,
+      "class_b": "PLASTIC",
+      "images": 35
+    },
+    {
+      "class_a_id": 4,
+      "class_a": "PAPER",
+      "class_b_id": 5,
+      "class_b": "PLASTIC",
+      "images": 13
+    }
+  ],
+  "warnings": [
+    {
+      "code": "source_yaml_split_path_missing",
+      "message": "train path '../train/images' does not resolve from data.yaml"
+    },
+    {
+      "code": "source_yaml_split_path_missing",
+      "message": "val path '../valid/images' does not resolve from data.yaml"
+    },
+    {
+      "code": "source_yaml_split_path_missing",
+      "message": "test path '../test/images' does not resolve from data.yaml"
+    }
+  ],
+  "source_integrity": {
+    "baseline_file_count": 20929,
+    "current_file_count": 20929,
+    "missing_files": [],
+    "extra_files": [],
+    "modified_files": [],
+    "passed": true
+  },
+  "archive_extraction_verification": {
+    "archive": "/workspaces/Waste-Classification-Management/data/raw/original_dataset/garbage-detection.zip",
+    "extraction_root": "/workspaces/Waste-Classification-Management/data/interim",
+    "archive_sha256": "eadbff8813b43163b6753938a5838f999fcaa7bf8e9cbb97bce606e075763192",
+    "archive_member_count": 20929,
+    "extracted_file_count": 20929,
+    "missing_files": [],
+    "extra_files": [],
+    "size_mismatches": [],
+    "passed": true,
+    "matches_acquisition_record": true
+  },
+  "generated_figures": [
+    "reports/figures/image_dimensions.png",
+    "reports/figures/aspect_ratio_distribution.png",
+    "reports/figures/class_distribution.png",
+    "reports/figures/bounding_box_distributions.png",
+    "reports/figures/bounding_box_width_height.png",
+    "reports/figures/objects_per_image.png",
+    "reports/figures/class_cooccurrence.png"
+  ],
+  "annotated_samples": [
+    {
+      "class_id": 0,
+      "class_name": "BIODEGRADABLE",
+      "source": "train/images/biodegradable1001_jpg.rf.7903fa84ae12e27e6ee0149bdeeb1876.jpg",
+      "output": "reports/samples/annotated/class_0_biodegradable.jpg"
+    },
+    {
+      "class_id": 2,
+      "class_name": "GLASS",
+      "source": "train/images/biodegradable1055_jpg.rf.776c6232ca670f1b6dbd96048aaa61bc.jpg",
+      "output": "reports/samples/annotated/class_2_glass.jpg"
+    },
+    {
+      "class_id": 3,
+      "class_name": "METAL",
+      "source": "train/images/biodegradable1055_jpg.rf.776c6232ca670f1b6dbd96048aaa61bc.jpg",
+      "output": "reports/samples/annotated/class_3_metal.jpg"
+    },
+    {
+      "class_id": 1,
+      "class_name": "CARDBOARD",
+      "source": "train/images/biodegradable1194_jpg.rf.04c920781701ea24842c27b93aadef01.jpg",
+      "output": "reports/samples/annotated/class_1_cardboard.jpg"
+    },
+    {
+      "class_id": 5,
+      "class_name": "PLASTIC",
+      "source": "train/images/biodegradable1210_jpg.rf.1345dece925ab7ad3fa964eba6d09254.jpg",
+      "output": "reports/samples/annotated/class_5_plastic.jpg"
+    },
+    {
+      "class_id": 4,
+      "class_name": "PAPER",
+      "source": "train/images/biodegradable1226_jpg.rf.55230f0fd75804ffca224e5a55fee67f.jpg",
+      "output": "reports/samples/annotated/class_4_paper.jpg"
+    }
+  ],
+  "errors": [
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/biodegradable1465_jpg.rf.6554b314de4df3aed0117f0283e9df7f.jpg: line 54: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/biodegradable1740_jpg.rf.5f00e1157464c17341765a596a148298.jpg: line 64: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/biodegradable1998_jpeg.rf.17921ee65cee3e00f10a24d639dff35b.jpg: line 261: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/biodegradable2012_jpeg.rf.f157a4549b3da5de53b7d15eb8ed051d.jpg: line 26: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/biodegradable366_jpg.rf.09e6cd29dee38feb3b4df80653e5fb0f.jpg: line 18: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/biodegradable419_jpg.rf.3cb6ccbe84af9a0d1a083252e479def4.jpg: line 32: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/biodegradable421_jpg.rf.0d8bc76989848c2d9173e3c49c133867.jpg: line 94: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/cardboard895_jpg.rf.9fe0d5e9a4d71705fa33323a01dcc534.jpg: line 3: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/paper1805_jpeg.rf.3cbe8e415d51c085ff0165a12cea5880.jpg: line 1: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "train/images/paper787_jpg.rf.a776cf355b31868a4cfda6ff51850600.jpg: line 1: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "valid/images/biodegradable1145_jpg.rf.b9e1cd4bc10c262d5314e200e0589b13.jpg: line 58: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "valid/images/biodegradable1214_jpg.rf.4eda27606038a69880d17b5b05f0e406.jpg: line 76: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "valid/images/biodegradable2284_jpeg.rf.7f1b4eeb50bf5f036f56467382ed0a4b.jpg: line 7: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "valid/images/biodegradable403_jpg.rf.3176385ca1698f60cf504240b5d2a8e1.jpg: line 43: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "valid/images/biodegradable565_jpg.rf.61a3ff21ce32f361b9289b2667e5aa44.jpg: line 94: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "valid/images/cardboard1827_jpg.rf.856569da32835c8109724605187526fc.jpg: line 1: zero or negative box dimension"
+    },
+    {
+      "code": "invalid_annotation",
+      "message": "test/images/paper1430_jpg.rf.4da0e71eab5e1a13f510f439c7d7fd28.jpg: line 9: zero or negative box dimension"
+    }
+  ]
+}
