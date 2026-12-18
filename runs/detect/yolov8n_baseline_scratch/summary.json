@@ -1,0 +1,156 @@
+{
+  "experiment": "yolov8n_baseline_scratch",
+  "description": "Single baseline YOLOv8n detector trained entirely from scratch on the leakage-free StratifiedGroupKFold 70/15/15 split.",
+  "model_info": {
+    "model_cfg": "yolov8n.yaml",
+    "pretrained": false,
+    "initialization_method": "random_from_yaml",
+    "total_parameters": 3157200,
+    "trainable_parameters": 3157184,
+    "initial_weight_fingerprint": "5317afc1f6a068c6"
+  },
+  "dataset_meta": {
+    "manifest_fingerprint": "adf0ee1bb4521554",
+    "strategy": "StratifiedGroupKFold",
+    "seed": 42
+  },
+  "environment": {
+    "python_version": "3.13.16",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "torch_version": "2.11.0+cu130",
+    "cuda_available": "True",
+    "cuda_version": "13.0",
+    "gpu_count": "2",
+    "gpu_names": "Tesla T4,Tesla T4",
+    "ultralytics_version": "8.4.248"
+  },
+  "hyperparameters": {
+    "epochs": 80,
+    "patience": 20,
+    "imgsz": 416,
+    "batch": 64,
+    "optimizer": "SGD",
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "momentum": 0.937,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "cos_lr": false,
+    "hsv_h": 0.015,
+    "hsv_s": 0.7,
+    "hsv_v": 0.4,
+    "degrees": 0.0,
+    "translate": 0.1,
+    "scale": 0.5,
+    "fliplr": 0.5,
+    "mosaic": 1.0,
+    "mixup": 0.0,
+    "copy_paste": 0.0,
+    "close_mosaic": 10,
+    "amp": true,
+    "deterministic": true,
+    "seed": 42,
+    "workers": 4,
+    "device": "0"
+  },
+  "metrics": {
+    "epochs_completed": 80.0,
+    "best_epoch": 80.0,
+    "last_epoch": 80.0,
+    "best_precision": 0.7052,
+    "final_precision": 0.7052,
+    "best_recall": 0.4949,
+    "final_recall": 0.4949,
+    "best_mAP50": 0.572,
+    "final_mAP50": 0.572,
+    "best_mAP50_95": 0.39451,
+    "final_mAP50_95": 0.39451,
+    "best_train_box_loss": 1.27692,
+    "final_train_box_loss": 1.27692,
+    "best_train_cls_loss": 1.06664,
+    "final_train_cls_loss": 1.06664,
+    "best_train_dfl_loss": 1.38406,
+    "final_train_dfl_loss": 1.38406,
+    "best_val_box_loss": 1.22328,
+    "final_val_box_loss": 1.22328,
+    "best_val_cls_loss": 1.25045,
+    "final_val_cls_loss": 1.25045,
+    "best_val_dfl_loss": 1.33218,
+    "final_val_dfl_loss": 1.33218,
+    "training_duration_sec": 2097.21,
+    "training_duration_min": 34.95,
+    "val_best_precision": 0.6991671000306382,
+    "val_best_recall": 0.49872573604621157,
+    "val_best_mAP50": 0.5715432104067143,
+    "val_best_mAP50_95": 0.39443760342927325,
+    "val_BIODEGRADABLE_mAP50": 0.5582065006125837,
+    "val_BIODEGRADABLE_mAP50_95": 0.2987483912984056,
+    "val_CARDBOARD_mAP50": 0.5491699013744354,
+    "val_CARDBOARD_mAP50_95": 0.39756842481352617,
+    "val_GLASS_mAP50": 0.7238755775750185,
+    "val_GLASS_mAP50_95": 0.534315775962354,
+    "val_METAL_mAP50": 0.5539642858695712,
+    "val_METAL_mAP50_95": 0.3774238124510529,
+    "val_PAPER_mAP50": 0.5087865727359157,
+    "val_PAPER_mAP50_95": 0.4122697570026947,
+    "val_PLASTIC_mAP50": 0.5352564242727607,
+    "val_PLASTIC_mAP50_95": 0.34629945904760634
+  },
+  "per_class_val_metrics": {
+    "BIODEGRADABLE": {
+      "precision": 0.7194298632932611,
+      "recall": 0.473036761550565,
+      "mAP50": 0.5582065006125837,
+      "mAP50_95": 0.2987483912984056
+    },
+    "CARDBOARD": {
+      "precision": 0.6602891127508259,
+      "recall": 0.47058823529411764,
+      "mAP50": 0.5491699013744354,
+      "mAP50_95": 0.39756842481352617
+    },
+    "GLASS": {
+      "precision": 0.7953548269271344,
+      "recall": 0.6559714795008913,
+      "mAP50": 0.7238755775750185,
+      "mAP50_95": 0.534315775962354
+    },
+    "METAL": {
+      "precision": 0.7351654474202259,
+      "recall": 0.4830188679245283,
+      "mAP50": 0.5539642858695712,
+      "mAP50_95": 0.3774238124510529
+    },
+    "PAPER": {
+      "precision": 0.6944033282274085,
+      "recall": 0.4446227929373997,
+      "mAP50": 0.5087865727359157,
+      "mAP50_95": 0.4122697570026947
+    },
+    "PLASTIC": {
+      "precision": 0.590360021564973,
+      "recall": 0.46511627906976744,
+      "mAP50": 0.5352564242727607,
+      "mAP50_95": 0.34629945904760634
+    }
+  },
+  "best_weights": "/kaggle/working/Waste-Classification-Management/runs/detect/yolov8n_baseline_scratch/weights/best.pt",
+  "last_weights": "/kaggle/working/Waste-Classification-Management/runs/detect/yolov8n_baseline_scratch/weights/last.pt",
+  "run_dir": "/kaggle/working/Waste-Classification-Management/runs/detect/yolov8n_baseline_scratch",
+  "mlflow": {
+    "tracking_uri": "sqlite:////kaggle/working/Waste-Classification-Management/mlruns/mlflow.db",
+    "experiment_name": "waste-classification-yolov8n-baseline",
+    "run_id": "46b31e5fc5f947b6a2d42da458328ae7",
+    "run_name": "yolov8n_baseline_scratch",
+    "logged_artifacts": [
+      "results.csv",
+      "args.yaml",
+      "summary.json",
+      "weights/best.pt",
+      "weights/last.pt",
+      "baseline.yaml"
+    ],
+    "param_count": 43,
+    "metric_count": 41
+  }
+}
