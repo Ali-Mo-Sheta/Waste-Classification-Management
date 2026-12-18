@@ -77,6 +77,16 @@ def extract_results_metrics(results_csv: Path) -> tuple[dict[str, float], pd.Dat
     return metrics, df
 
 
+def get_mlflow_tracking_uri(tracking_dir: Path) -> tuple[str, str]:
+    """Return (tracking_uri, artifact_root_uri) using SQLite (compatible with MLflow 2.x and 3.x+)."""
+    tracking_dir = tracking_dir.resolve()
+    tracking_dir.mkdir(parents=True, exist_ok=True)
+    db_path = (tracking_dir / "mlflow.db").as_posix()
+    artifact_dir = tracking_dir / "artifacts"
+    artifact_dir.mkdir(parents=True, exist_ok=True)
+    return f"sqlite:///{db_path}", artifact_dir.as_uri()
+
+
 def log_baseline_to_mlflow(
     tracking_dir: Path,
     experiment_name: str,
@@ -87,11 +97,14 @@ def log_baseline_to_mlflow(
     run_dir: Path,
     config_path: Path | None = None,
 ) -> dict[str, Any]:
-    """Log params, per-epoch curves, summary metrics, and artifacts to local file-based MLflow."""
+    """Log params, per-epoch curves, summary metrics, and artifacts to local SQLite MLflow."""
     import mlflow
 
-    tracking_uri = tracking_dir.resolve().as_uri()
+    tracking_uri, artifact_root_uri = get_mlflow_tracking_uri(tracking_dir)
     mlflow.set_tracking_uri(tracking_uri)
+    existing = mlflow.get_experiment_by_name(experiment_name)
+    if existing is None:
+        mlflow.create_experiment(experiment_name, artifact_location=artifact_root_uri)
     mlflow.set_experiment(experiment_name)
 
     with mlflow.start_run(run_name=run_name) as run:

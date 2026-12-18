@@ -120,8 +120,9 @@ print(json.dumps({
     "mlflow": summary.get("mlflow"),
 }, indent=2))
 
-# Double-check MLflow run can be read back directly from mlruns/
-mlflow_uri = Path("mlruns").resolve().as_uri()
+# Double-check MLflow run can be read back directly from SQLite backend
+db_path = (Path("mlruns").resolve() / "mlflow.db").as_posix()
+mlflow_uri = f"sqlite:///{db_path}"
 mlflow.set_tracking_uri(mlflow_uri)
 exp = mlflow.get_experiment_by_name("waste-classification-yolov8n-baseline")
 assert exp is not None, "MLflow experiment not found!"
