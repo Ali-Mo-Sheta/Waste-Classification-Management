@@ -1,0 +1,55 @@
+# Single Baseline Experiment Configuration — YOLOv8n Trained Entirely From Scratch
+# Mandatory rules:
+#   - model_cfg MUST be yolov8n.yaml
+#   - pretrained MUST be false (random initialization only)
+#   - ONE experiment only (no additional sweeps or fine-tuning)
+
+experiment:
+  name: yolov8n_baseline_scratch
+  mlflow_experiment: waste-classification-yolov8n-baseline
+  description: "Single baseline YOLOv8n detector trained entirely from scratch on the leakage-free StratifiedGroupKFold 70/15/15 split."
+
+model:
+  model_cfg: yolov8n.yaml
+  pretrained: false
+
+data:
+  cleaned_dir: data/cleaned
+  split_manifest: data/metadata/stratified_split_manifest.json
+  dataset_dir: data/stratified_yolo
+  classes:
+    - BIODEGRADABLE
+    - CARDBOARD
+    - GLASS
+    - METAL
+    - PAPER
+    - PLASTIC
+
+training:
+  epochs: 80
+  patience: 20
+  imgsz: 416
+  batch: 64
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  cos_lr: false
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+  copy_paste: 0.0
+  close_mosaic: 10
+  amp: true
+  deterministic: true
+  seed: 42
+  workers: 4
+  device: "0"

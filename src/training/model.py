@@ -1,9 +1,9 @@
-"""Strict YOLOv8n-from-scratch model initialization utilities.
+"""Minimal strict YOLOv8n-from-scratch model initializer.
 
-Enforces project rules:
-- Architecture MUST be yolov8n.yaml (no other sizes or architectures).
-- Pretrained weights are strictly forbidden (pretrained=False).
-- New experiments must never load a .pt checkpoint.
+Enforces:
+- Architecture MUST be yolov8n.yaml
+- pretrained MUST be False
+- Checkpoint paths (.pt/.pth) are rejected
 """
 from __future__ import annotations
 
@@ -11,31 +11,26 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
-
 ALLOWED_MODEL_CFG = "yolov8n.yaml"
 
 
 def assert_scratch_config(model_cfg: str, pretrained: bool) -> None:
-    """Raise ValueError if configuration violates the YOLOv8n-from-scratch policy."""
     cfg_name = Path(str(model_cfg)).name.lower()
-    if cfg_name.endswith(".pt") or cfg_name.endswith(".pth"):
+    if cfg_name.endswith((".pt", ".pth")):
         raise ValueError(
-            f"Forbidden model checkpoint '{model_cfg}'. "
-            f"New experiments MUST initialize from '{ALLOWED_MODEL_CFG}' with pretrained=False."
+            f"Forbidden checkpoint '{model_cfg}'. "
+            f"Training MUST initialize from '{ALLOWED_MODEL_CFG}' with pretrained=False."
         )
     if cfg_name != ALLOWED_MODEL_CFG:
         raise ValueError(
-            f"Forbidden model config '{model_cfg}'. "
-            f"Only '{ALLOWED_MODEL_CFG}' is allowed by project policy."
+            f"Forbidden model config '{model_cfg}'. Only '{ALLOWED_MODEL_CFG}' is allowed."
         )
     if pretrained is not False:
-        raise ValueError(
-            "pretrained MUST be False. Transfer learning and pretrained weights are forbidden."
-        )
+        raise ValueError("pretrained MUST be False. Transfer learning is forbidden.")
 
 
 def compute_weight_fingerprint(model: Any) -> str:
-    """Return a short SHA-256 fingerprint of the first parameter tensors to verify fresh init."""
+    """Short SHA-256 fingerprint of initial parameters to audit random initialization."""
     import torch
 
     hasher = hashlib.sha256()
@@ -47,8 +42,10 @@ def compute_weight_fingerprint(model: Any) -> str:
     return hasher.hexdigest()[:16]
 
 
-def build_yolov8n_from_scratch(model_cfg: str = ALLOWED_MODEL_CFG, pretrained: bool = False) -> tuple[Any, dict[str, Any]]:
-    """Initialize a fresh, randomly weighted YOLOv8n model from YAML architecture definition."""
+def build_yolov8n_from_scratch(
+    model_cfg: str = ALLOWED_MODEL_CFG,
+    pretrained: bool = False,
+) -> tuple[Any, dict[str, Any]]:
     assert_scratch_config(model_cfg, pretrained)
     from ultralytics import YOLO
 
@@ -56,14 +53,12 @@ def build_yolov8n_from_scratch(model_cfg: str = ALLOWED_MODEL_CFG, pretrained: b
     torch_model = model.model
     total_params = sum(p.numel() for p in torch_model.parameters())
     trainable_params = sum(p.numel() for p in torch_model.parameters() if p.requires_grad)
-    init_fingerprint = compute_weight_fingerprint(model)
-
     info = {
         "model_cfg": ALLOWED_MODEL_CFG,
         "pretrained": False,
         "initialization_method": "random_from_yaml",
         "total_parameters": int(total_params),
         "trainable_parameters": int(trainable_params),
-        "initial_weight_fingerprint": init_fingerprint,
+        "initial_weight_fingerprint": compute_weight_fingerprint(model),
     }
     return model, info

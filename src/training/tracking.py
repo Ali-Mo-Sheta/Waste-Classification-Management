@@ -1,4 +1,4 @@
-"""Local/file-based MLflow tracking helper compatible with Kaggle and Windows."""
+"""Minimal local file-based MLflow tracking helper (compatible with Kaggle & Windows)."""
 from __future__ import annotations
 
 import platform
@@ -36,14 +36,14 @@ def collect_environment_info() -> dict[str, str]:
     return info
 
 
-def extract_results_metrics(results_csv: Path) -> dict[str, float]:
-    """Extract best-epoch and final-epoch metrics from Ultralytics results.csv."""
+def extract_results_metrics(results_csv: Path) -> tuple[dict[str, float], pd.DataFrame | None]:
+    """Return (summary_metrics, dataframe) from Ultralytics results.csv."""
     if not results_csv.exists():
-        return {}
+        return {}, None
     df = pd.read_csv(results_csv)
     df.columns = [c.strip() for c in df.columns]
     if df.empty:
-        return {}
+        return {}, None
 
     metrics: dict[str, float] = {}
     map5095_col = "metrics/mAP50-95(B)"
@@ -51,12 +51,9 @@ def extract_results_metrics(results_csv: Path) -> dict[str, float]:
     best_row = df.iloc[best_idx]
     last_row = df.iloc[-1]
 
-    if "epoch" in df.columns:
-        metrics["best_epoch"] = float(best_row["epoch"])
-        metrics["last_epoch"] = float(last_row["epoch"])
-    else:
-        metrics["best_epoch"] = float(best_idx + 1)
-        metrics["last_epoch"] = float(len(df))
+    metrics["epochs_completed"] = float(len(df))
+    metrics["best_epoch"] = float(best_row["epoch"]) if "epoch" in df.columns else float(best_idx + 1)
+    metrics["last_epoch"] = float(last_row["epoch"]) if "epoch" in df.columns else float(len(df))
 
     col_map = {
         "metrics/precision(B)": "precision",
@@ -72,77 +69,96 @@ def extract_results_metrics(results_csv: Path) -> dict[str, float]:
     }
     for src_col, dst_name in col_map.items():
         if src_col in df.columns:
-            val_best = float(best_row[src_col])
-            val_last = float(last_row[src_col])
-            if pd.notna(val_best):
-                metrics[f"best_{dst_name}"] = val_best
-            if pd.notna(val_last):
-                metrics[f"final_{dst_name}"] = val_last
-    return metrics
+            vb, vl = float(best_row[src_col]), float(last_row[src_col])
+            if pd.notna(vb):
+                metrics[f"best_{dst_name}"] = vb
+            if pd.notna(vl):
+                metrics[f"final_{dst_name}"] = vl
+    return metrics, df
 
 
-def log_experiment_to_mlflow(
+def log_baseline_to_mlflow(
     tracking_dir: Path,
     experiment_name: str,
     run_name: str,
     params: dict[str, Any],
     metrics: dict[str, float],
+    results_df: pd.DataFrame | None,
     run_dir: Path,
-    extra_artifacts: list[Path] | None = None,
-) -> str | None:
-    """Log params, metrics, and key artifacts to a local file-based MLflow store."""
-    try:
-        import mlflow
-    except ImportError:
-        print("[MLflow] mlflow not installed; skipping MLflow logging.")
-        return None
+    config_path: Path | None = None,
+) -> dict[str, Any]:
+    """Log params, per-epoch curves, summary metrics, and artifacts to local file-based MLflow."""
+    import mlflow
 
     tracking_uri = tracking_dir.resolve().as_uri()
     mlflow.set_tracking_uri(tracking_uri)
     mlflow.set_experiment(experiment_name)
 
     with mlflow.start_run(run_name=run_name) as run:
-        # Flatten and stringify params to respect MLflow limits
-        clean_params = {
-            str(k): str(v)[:250]
-            for k, v in params.items()
-            if v is not None
-        }
+        clean_params = {str(k): str(v)[:250] for k, v in params.items() if v is not None}
         mlflow.log_params(clean_params)
+
+        # Log per-epoch learning curves if available
+        if results_df is not None:
+            curve_cols = {
+                "train/box_loss": "train_box_loss",
+                "train/cls_loss": "train_cls_loss",
+                "train/dfl_loss": "train_dfl_loss",
+                "val/box_loss": "val_box_loss",
+                "val/cls_loss": "val_cls_loss",
+                "val/dfl_loss": "val_dfl_loss",
+                "metrics/precision(B)": "epoch_precision",
+                "metrics/recall(B)": "epoch_recall",
+                "metrics/mAP50(B)": "epoch_mAP50",
+                "metrics/mAP50-95(B)": "epoch_mAP50_95",
+            }
+            for step_idx, row in results_df.iterrows():
+                step = int(row["epoch"]) if "epoch" in results_df.columns and pd.notna(row["epoch"]) else step_idx + 1
+                for src_col, dst_name in curve_cols.items():
+                    if src_col in results_df.columns and pd.notna(row[src_col]):
+                        mlflow.log_metric(dst_name, float(row[src_col]), step=step)
 
         for k, v in metrics.items():
             try:
                 fv = float(v)
-                if fv == fv:  # not NaN
+                if fv == fv:  # finite / not NaN
                     mlflow.log_metric(k, fv)
             except (TypeError, ValueError):
                 continue
 
-        # Log key artifacts if present
-        artifact_patterns = [
+        artifact_rels = [
             "results.csv",
             "results.png",
             "confusion_matrix.png",
             "confusion_matrix_normalized.png",
-            "PR_curve.png",
             "BoxPR_curve.png",
-            "P_curve.png",
+            "PR_curve.png",
             "BoxP_curve.png",
-            "R_curve.png",
             "BoxR_curve.png",
-            "F1_curve.png",
             "BoxF1_curve.png",
+            "F1_curve.png",
             "args.yaml",
             "summary.json",
             "weights/best.pt",
+            "weights/last.pt",
         ]
-        for rel in artifact_patterns:
+        logged_artifacts: list[str] = []
+        for rel in artifact_rels:
             p = run_dir / rel
             if p.exists():
                 mlflow.log_artifact(str(p), artifact_path="training")
+                logged_artifacts.append(rel)
 
-        for p in extra_artifacts or []:
-            if p.exists():
-                mlflow.log_artifact(str(p), artifact_path="extra")
+        if config_path is not None and config_path.exists():
+            mlflow.log_artifact(str(config_path), artifact_path="config")
+            logged_artifacts.append(str(config_path.name))
 
-        return run.info.run_id
+        return {
+            "tracking_uri": tracking_uri,
+            "experiment_name": experiment_name,
+            "run_id": run.info.run_id,
+            "run_name": run_name,
+            "logged_artifacts": logged_artifacts,
+            "param_count": len(clean_params),
+            "metric_count": len(metrics),
+        }

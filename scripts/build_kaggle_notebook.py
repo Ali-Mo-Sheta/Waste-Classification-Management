@@ -1,6 +1,4 @@
-"""Generate the clean Kaggle GPU training notebook and kernel metadata for
-alisheta/waste-classification-yolov8n-training.
-"""
+"""Generate the clean, minimal Kaggle GPU notebook for the single YOLOv8n Baseline run."""
 from __future__ import annotations
 
 import json
@@ -31,13 +29,13 @@ def code_cell(source: str) -> dict:
 
 cells = [
     md_cell(
-        """# Waste Classification & Management — YOLOv8n From Scratch Training (Kaggle GPU)
+        """# Waste Classification & Management — YOLOv8n Baseline (From Scratch)
 
+- **Single Experiment Only:** `yolov8n_baseline_scratch`
 - **Architecture:** `yolov8n.yaml` ONLY
-- **Initialization:** `pretrained=False` (fresh random initialization per independent experiment)
-- **Dataset:** `data/cleaned` + deterministic `StratifiedGroupKFold` 70/15/15 manifest (`data/metadata/stratified_split_manifest.json`)
-- **Tracking:** Local file-based MLflow (`mlruns/`) archived into `/kaggle/working/experiment_artifacts.zip`
-- **Budget:** 1 short smoke test + 3 controlled experiments (`exp01_baseline`, `exp02_res640_adamw_cos`, `exp03_res640_sgd_aug`)"""
+- **Initialization:** `pretrained=False` (fresh random initialization; no transfer learning / fine-tuning)
+- **Dataset:** `data/cleaned` + leakage-free `StratifiedGroupKFold` 70/15/15 manifest (`data/metadata/stratified_split_manifest.json`)
+- **Tracking:** Local file-based MLflow (`mlruns/`) archived into `/kaggle/working/baseline_artifacts.zip`"""
     ),
     code_cell(
         """import sys, torch, subprocess
@@ -94,74 +92,61 @@ for sp in ["train", "valid", "test"]:
     print(f"data/cleaned/{sp}: {imgs} images | {lbls} labels")
 
 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-print("Split manifest strategy:", manifest["strategy"], "| seed:", manifest["seed"], "| leaked_groups:", manifest["leaked_groups"])
-for sp, st in manifest["split_stats"].items():
-    print(f"  {sp}: {st['images']} imgs | {st['boxes']} boxes | per-class imgs={st['images_per_class']}")"""
+print("Split manifest:", manifest["strategy"], "| seed:", manifest["seed"], "| leaked_groups:", manifest["leaked_groups"])"""
     ),
-    md_cell("## Step 1: Technical Smoke Test (Verifies Scratch Init, GPU Speed, Loss Finiteness, MLflow, Checkpoints)"),
+    md_cell("## Run Single Experiment: YOLOv8n Baseline From Scratch + MLflow"),
     code_cell(
-        """!python scripts/train_experiment.py --exp smoke --device 0 --workers 4"""
+        """!python scripts/train_baseline.py --config configs/baseline.yaml"""
     ),
-    md_cell("## Step 2: Experiment 1 — Baseline (YOLOv8n Scratch, 416x416, SGD, 80 epochs)"),
+    md_cell("## Verify Checkpoints, MLflow Logging & Archive Artifacts"),
     code_cell(
-        """!python scripts/train_experiment.py --exp exp01_baseline --device 0 --workers 4"""
-    ),
-    md_cell("## Step 3: Experiment 2 — Higher Resolution + AdamW + Cosine LR + MixUp (YOLOv8n Scratch, 640x640, 80 epochs)"),
-    code_cell(
-        """!python scripts/train_experiment.py --exp exp02_res640_adamw_cos --device 0 --workers 4"""
-    ),
-    md_cell("## Step 4: Experiment 3 — 640x640 + SGD + Cosine LR + Stronger Augmentation (YOLOv8n Scratch, 80 epochs)"),
-    code_cell(
-        """!python scripts/train_experiment.py --exp exp03_res640_sgd_aug --device 0 --workers 4"""
-    ),
-    md_cell("## Step 5: Validation Comparison Table (NO Test Set Used) & Archive Artifacts"),
-    code_cell(
-        """import json, shutil, zipfile
+        """import json, zipfile
 from pathlib import Path
-import pandas as pd
+import mlflow
 
-rows = []
-for p in sorted(Path("runs/detect").glob("*/summary.json")):
-    s = json.loads(p.read_text(encoding="utf-8"))
-    m = s.get("metrics", {})
-    rows.append({
-        "experiment": s["experiment"],
-        "init_fp": s["model_info"].get("initial_weight_fingerprint", ""),
-        "imgsz": s["hyperparameters"].get("imgsz"),
-        "optimizer": s["hyperparameters"].get("optimizer"),
-        "lr0": s["hyperparameters"].get("lr0"),
-        "batch": s["hyperparameters"].get("batch"),
-        "epochs_cfg": s["hyperparameters"].get("epochs"),
-        "best_epoch": m.get("best_epoch"),
-        "val_P": round(m.get("val_best_precision", 0), 4),
-        "val_R": round(m.get("val_best_recall", 0), 4),
-        "val_mAP50": round(m.get("val_best_mAP50", 0), 4),
-        "val_mAP50_95": round(m.get("val_best_mAP50_95", 0), 4),
-        "duration_min": m.get("training_duration_min"),
-    })
+run_dir = Path("runs/detect/yolov8n_baseline_scratch")
+summary_path = run_dir / "summary.json"
+assert summary_path.exists(), f"Missing {summary_path}"
+summary = json.loads(summary_path.read_text(encoding="utf-8"))
 
-df = pd.DataFrame(rows)
-print(df.to_string(index=False))
-Path("/kaggle/working/experiment_comparison.csv").write_text(df.to_csv(index=False), encoding="utf-8")
+print("=== VERIFIED SUMMARY ===")
+print(json.dumps({
+    "experiment": summary["experiment"],
+    "model_info": summary["model_info"],
+    "metrics": summary["metrics"],
+    "per_class_val_metrics": summary["per_class_val_metrics"],
+    "best_weights": summary["best_weights"],
+    "last_weights": summary["last_weights"],
+    "mlflow": summary.get("mlflow"),
+}, indent=2))
 
-# Archive key artifacts into one zip for reliable retrieval
-zip_path = Path("/kaggle/working/experiment_artifacts.zip")
-keep_files = {"summary.json", "results.csv", "results.png", "args.yaml",
-              "confusion_matrix.png", "confusion_matrix_normalized.png",
-              "BoxPR_curve.png", "PR_curve.png", "BoxF1_curve.png", "F1_curve.png",
-              "BoxP_curve.png", "BoxR_curve.png", "best.pt", "last.pt"}
+# Double-check MLflow run can be read back directly from mlruns/
+mlflow_uri = Path("mlruns").resolve().as_uri()
+mlflow.set_tracking_uri(mlflow_uri)
+exp = mlflow.get_experiment_by_name("waste-classification-yolov8n-baseline")
+assert exp is not None, "MLflow experiment not found!"
+runs_df = mlflow.search_runs(experiment_ids=[exp.experiment_id])
+print(f"\\nMLflow runs found: {len(runs_df)}")
+print(runs_df[["run_id", "status", "params.model_cfg", "params.pretrained", "metrics.val_best_mAP50", "metrics.val_best_mAP50_95"]].to_string(index=False))
+
+# Archive checkpoints, metrics, plots, summary, and mlruns/ for download
+zip_path = Path("/kaggle/working/baseline_artifacts.zip")
+keep_files = {
+    "summary.json", "results.csv", "results.png", "args.yaml",
+    "confusion_matrix.png", "confusion_matrix_normalized.png",
+    "BoxPR_curve.png", "PR_curve.png", "BoxF1_curve.png", "F1_curve.png",
+    "BoxP_curve.png", "BoxR_curve.png", "best.pt", "last.pt",
+}
 with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-    for p in Path("runs/detect").rglob("*"):
+    for p in run_dir.rglob("*"):
         if p.is_file() and (p.name in keep_files or p.parent.name == "val_best"):
             zf.write(p, p.as_posix())
-    if Path("mlruns").exists():
-        for p in Path("mlruns").rglob("*"):
-            if p.is_file() and p.stat().st_size < 15 * 1024 * 1024:
-                zf.write(p, p.as_posix())
-    if Path("/kaggle/working/experiment_comparison.csv").exists():
-        zf.write("/kaggle/working/experiment_comparison.csv", "experiment_comparison.csv")
+    for p in Path("mlruns").rglob("*"):
+        if p.is_file() and p.stat().st_size < 25 * 1024 * 1024:
+            zf.write(p, p.as_posix())
+    zf.write("configs/baseline.yaml", "configs/baseline.yaml")
 
-print(f"Archived {zip_path} ({zip_path.stat().st_size / (1024*1024):.1f} MB)")"""
+print(f"\\nArchived {zip_path} ({zip_path.stat().st_size / (1024 * 1024):.1f} MB)")"""
     ),
 ]
 
