@@ -48,20 +48,58 @@ if torch.cuda.is_available():
 print(subprocess.check_output(["nvidia-smi"], text=True))"""
     ),
     code_cell(
-        """import os, subprocess
+        """import os, shutil, subprocess, tarfile, time, urllib.request
 from pathlib import Path
 
 repo_dir = Path("/kaggle/working/Waste-Classification-Management")
 repo_url = "https://github.com/Ali-Mo-Sheta/Waste-Classification-Management.git"
+tar_url = "https://codeload.github.com/Ali-Mo-Sheta/Waste-Classification-Management/tar.gz/refs/heads/main"
 
-if not repo_dir.exists():
-    subprocess.run(["git", "clone", "--depth", "1", repo_url, str(repo_dir)], check=True)
-else:
-    subprocess.run(["git", "-C", str(repo_dir), "pull", "origin", "main"], check=True)
+def fetch_repo():
+    if repo_dir.exists():
+        print("Existing repo found; pulling latest main...")
+        subprocess.run(["git", "-C", str(repo_dir), "pull", "origin", "main"], check=True)
+        return
+    # Attempt 1-3: git clone with retry
+    for attempt in range(1, 4):
+        try:
+            print(f"[git clone] attempt {attempt}/3 ...")
+            subprocess.run(
+                ["git", "-c", "http.version=HTTP/1.1", "clone", "--depth", "1", repo_url, str(repo_dir)],
+                check=True,
+                timeout=180,
+            )
+            return
+        except Exception as e:
+            print(f"[git clone] attempt {attempt} failed: {e}")
+            if repo_dir.exists():
+                shutil.rmtree(repo_dir, ignore_errors=True)
+            time.sleep(5 * attempt)
+    # Fallback: download GitHub tarball directly over HTTPS
+    tar_path = Path("/kaggle/working/repo_main.tar.gz")
+    print("[fallback] Downloading tarball from", tar_url)
+    urllib.request.urlretrieve(tar_url, str(tar_path))
+    with tarfile.open(tar_path, "r:gz") as tf:
+        tf.extractall("/kaggle/working")
+    extracted = Path("/kaggle/working/Waste-Classification-Management-main")
+    assert extracted.exists(), "Tarball extracted folder not found!"
+    extracted.rename(repo_dir)
+    tar_path.unlink(missing_ok=True)
 
+# Quick connectivity diagnostic before fetch
+for host in ["https://github.com", "https://pypi.org/simple/"]:
+    try:
+        req = urllib.request.Request(host, method="HEAD")
+        with urllib.request.urlopen(req, timeout=15) as r:
+            print(f"[net] {host} -> HTTP {r.status}")
+    except Exception as e:
+        print(f"[net] {host} -> FAILED: {e}")
+
+fetch_repo()
 os.chdir(repo_dir)
 print("CWD:", os.getcwd())
-print("HEAD:", subprocess.check_output(["git", "log", "-n", "1", "--oneline"], text=True).strip())"""
+if (repo_dir / ".git").exists():
+    print("HEAD:", subprocess.check_output(["git", "log", "-n", "1", "--oneline"], text=True).strip())"""
     ),
     code_cell(
         """import subprocess, sys
