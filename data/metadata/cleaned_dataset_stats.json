@@ -1,0 +1,194 @@
+{
+  "total_images": 10443,
+  "total_boxes": 73940,
+  "multi_class_images": 1066,
+  "formats": {
+    "JPEG": 10443
+  },
+  "image_widths": {
+    "416": 10443
+  },
+  "image_heights": {
+    "416": 10443
+  },
+  "file_size_bytes": {
+    "count": 10443,
+    "min": 4188.0,
+    "p25": 12123.0,
+    "median": 16569.0,
+    "mean": 19154.598295508953,
+    "p75": 23919.5,
+    "p95": 38772.299999999996,
+    "max": 67006.0
+  },
+  "box_width_norm": {
+    "count": 73940,
+    "min": 0.003605769230769231,
+    "p25": 0.06971153846153846,
+    "median": 0.1346153846153846,
+    "mean": 0.2301895800389089,
+    "p75": 0.29086538461538464,
+    "p95": 0.8269230769230769,
+    "max": 1.0
+  },
+  "box_height_norm": {
+    "count": 73940,
+    "min": 0.003605769230769231,
+    "p25": 0.07451923076923077,
+    "median": 0.1466346153846154,
+    "mean": 0.24611432931586943,
+    "p75": 0.3173076923076923,
+    "p95": 0.8485576923076923,
+    "max": 1.0
+  },
+  "box_area_norm": {
+    "count": 73940,
+    "min": 2.311390532544379e-05,
+    "p25": 0.005501109467455621,
+    "median": 0.019877958579881658,
+    "mean": 0.0998849158098975,
+    "p75": 0.08820266272189348,
+    "p95": 0.547626201923077,
+    "max": 0.995198086168639
+  },
+  "objects_per_image": {
+    "count": 10443,
+    "min": 1.0,
+    "p25": 1.0,
+    "median": 2.0,
+    "mean": 7.080340898209327,
+    "p75": 5.0,
+    "p95": 32.0,
+    "max": 358.0
+  },
+  "orig_split_stats": {
+    "train": {
+      "images": 7321,
+      "boxes": 51593,
+      "multi_class_images": 741,
+      "images_per_class": {
+        "BIODEGRADABLE": 1603,
+        "CARDBOARD": 1053,
+        "GLASS": 1878,
+        "METAL": 1328,
+        "PAPER": 1237,
+        "PLASTIC": 1018
+      },
+      "boxes_per_class": {
+        "BIODEGRADABLE": 31714,
+        "CARDBOARD": 3385,
+        "GLASS": 5428,
+        "METAL": 3948,
+        "PAPER": 2978,
+        "PLASTIC": 4140
+      }
+    },
+    "valid": {
+      "images": 2090,
+      "boxes": 18800,
+      "multi_class_images": 307,
+      "images_per_class": {
+        "BIODEGRADABLE": 673,
+        "CARDBOARD": 437,
+        "GLASS": 804,
+        "METAL": 395,
+        "PAPER": 15,
+        "PLASTIC": 91
+      },
+      "boxes_per_class": {
+        "BIODEGRADABLE": 13539,
+        "CARDBOARD": 1288,
+        "GLASS": 2379,
+        "METAL": 1347,
+        "PAPER": 33,
+        "PLASTIC": 214
+      }
+    },
+    "test": {
+      "images": 1032,
+      "boxes": 3547,
+      "multi_class_images": 18,
+      "images_per_class": {
+        "BIODEGRADABLE": 8,
+        "CARDBOARD": 11,
+        "GLASS": 0,
+        "METAL": 170,
+        "PAPER": 508,
+        "PLASTIC": 353
+      },
+      "boxes_per_class": {
+        "BIODEGRADABLE": 49,
+        "CARDBOARD": 20,
+        "GLASS": 0,
+        "METAL": 528,
+        "PAPER": 1367,
+        "PLASTIC": 1583
+      }
+    }
+  },
+  "stratified_split_stats": {
+    "train": {
+      "images": 7309,
+      "boxes": 51786,
+      "multi_class_images": 724,
+      "images_per_class": {
+        "BIODEGRADABLE": 1597,
+        "CARDBOARD": 1044,
+        "GLASS": 1876,
+        "METAL": 1316,
+        "PAPER": 1236,
+        "PLASTIC": 1013
+      },
+      "boxes_per_class": {
+        "BIODEGRADABLE": 32016,
+        "CARDBOARD": 3199,
+        "GLASS": 5323,
+        "METAL": 3913,
+        "PAPER": 3200,
+        "PLASTIC": 4135
+      }
+    },
+    "val": {
+      "images": 1567,
+      "boxes": 11439,
+      "multi_class_images": 161,
+      "images_per_class": {
+        "BIODEGRADABLE": 342,
+        "CARDBOARD": 226,
+        "GLASS": 402,
+        "METAL": 285,
+        "PAPER": 261,
+        "PLASTIC": 224
+      },
+      "boxes_per_class": {
+        "BIODEGRADABLE": 6991,
+        "CARDBOARD": 697,
+        "GLASS": 1122,
+        "METAL": 1060,
+        "PAPER": 623,
+        "PLASTIC": 946
+      }
+    },
+    "test": {
+      "images": 1567,
+      "boxes": 10715,
+      "multi_class_images": 181,
+      "images_per_class": {
+        "BIODEGRADABLE": 345,
+        "CARDBOARD": 231,
+        "GLASS": 404,
+        "METAL": 292,
+        "PAPER": 263,
+        "PLASTIC": 225
+      },
+      "boxes_per_class": {
+        "BIODEGRADABLE": 6295,
+        "CARDBOARD": 797,
+        "GLASS": 1362,
+        "METAL": 850,
+        "PAPER": 555,
+        "PLASTIC": 856
+      }
+    }
+  }
+}

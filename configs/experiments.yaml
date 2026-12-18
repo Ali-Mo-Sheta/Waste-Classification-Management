@@ -1,0 +1,162 @@
+# Controlled YOLOv8n-from-scratch experiment configurations.
+# MANDATORY RULE: Every independent experiment MUST use model_cfg: yolov8n.yaml and pretrained: false.
+# Budget: 1 short technical smoke test + 3 to 4 full training experiments maximum.
+
+project:
+  name: waste-classification-yolov8n
+  model_cfg: yolov8n.yaml
+  pretrained: false
+  seed: 42
+  split_manifest: data/metadata/stratified_split_manifest.json
+  cleaned_dir: data/cleaned
+  classes:
+    - BIODEGRADABLE
+    - CARDBOARD
+    - GLASS
+    - METAL
+    - PAPER
+    - PLASTIC
+
+experiments:
+  smoke:
+    description: "Short technical smoke test (does not count as a full experiment): verifies scratch init, GPU speed, logging, MLflow, and checkpoints."
+    model_cfg: yolov8n.yaml
+    pretrained: false
+    epochs: 2
+    imgsz: 416
+    batch: 32
+    optimizer: SGD
+    lr0: 0.01
+    lrf: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 1.0
+    cos_lr: false
+    patience: 0
+    mosaic: 1.0
+    mixup: 0.0
+    close_mosaic: 0
+    workers: 2
+    fraction: 0.15
+    device: "0"
+    seed: 42
+
+  exp01_baseline:
+    description: "Experiment 1 (Baseline): YOLOv8n from scratch at native 416x416 resolution with standard SGD schedule."
+    model_cfg: yolov8n.yaml
+    pretrained: false
+    epochs: 80
+    imgsz: 416
+    batch: 64
+    optimizer: SGD
+    lr0: 0.01
+    lrf: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 3.0
+    cos_lr: false
+    patience: 20
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    mosaic: 1.0
+    mixup: 0.0
+    copy_paste: 0.0
+    close_mosaic: 10
+    workers: 4
+    device: "0"
+    seed: 42
+
+  exp02_res640_adamw_cos:
+    description: "Experiment 2: Higher resolution (640x640) for small waste objects (median box area 1.99%) with AdamW, cosine LR decay, longer warmup, and mild MixUp."
+    model_cfg: yolov8n.yaml
+    pretrained: false
+    epochs: 80
+    imgsz: 640
+    batch: 32
+    optimizer: AdamW
+    lr0: 0.001
+    lrf: 0.01
+    momentum: 0.9
+    weight_decay: 0.0005
+    warmup_epochs: 5.0
+    cos_lr: true
+    patience: 20
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 0.0
+    translate: 0.1
+    scale: 0.5
+    fliplr: 0.5
+    mosaic: 1.0
+    mixup: 0.1
+    copy_paste: 0.0
+    close_mosaic: 15
+    workers: 4
+    device: "0"
+    seed: 42
+
+  exp03_res640_sgd_aug:
+    description: "Experiment 3: 640x640 with SGD + cosine LR and stronger geometric/composition augmentation (rotation, translation, MixUp, copy-paste) for minority-class generalization."
+    model_cfg: yolov8n.yaml
+    pretrained: false
+    epochs: 80
+    imgsz: 640
+    batch: 32
+    optimizer: SGD
+    lr0: 0.01
+    lrf: 0.01
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 5.0
+    cos_lr: true
+    patience: 20
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 10.0
+    translate: 0.15
+    scale: 0.5
+    fliplr: 0.5
+    mosaic: 1.0
+    mixup: 0.15
+    copy_paste: 0.1
+    close_mosaic: 15
+    workers: 4
+    device: "0"
+    seed: 42
+
+  exp04_final_refine:
+    description: "Experiment 4 (Optional refinement): Tuned from exp01-exp03 validation findings before final model selection. Update params based on real validation evidence before running."
+    model_cfg: yolov8n.yaml
+    pretrained: false
+    epochs: 100
+    imgsz: 640
+    batch: 32
+    optimizer: SGD
+    lr0: 0.01
+    lrf: 0.005
+    momentum: 0.937
+    weight_decay: 0.0005
+    warmup_epochs: 5.0
+    cos_lr: true
+    patience: 25
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
+    degrees: 10.0
+    translate: 0.15
+    scale: 0.5
+    fliplr: 0.5
+    mosaic: 1.0
+    mixup: 0.1
+    copy_paste: 0.05
+    close_mosaic: 15
+    workers: 4
+    device: "0"
+    seed: 42

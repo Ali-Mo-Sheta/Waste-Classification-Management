@@ -1,0 +1,13 @@
+# Training, tracking, and app dependencies compatible with Kaggle Python 3.13 + PyTorch 2.11+cu130.
+# Do NOT reinstall torch/torchvision in Kaggle — use the preinstalled CUDA build.
+ultralytics>=8.3,<9
+mlflow>=2.17,<4
+streamlit>=1.40,<2
+pyyaml>=6,<7
+pandas>=2.2,<3
+numpy>=2.0,<3
+pillow>=11,<13
+opencv-python-headless>=4.10,<5
+matplotlib>=3.9,<4
+seaborn>=0.13,<0.14
+scikit-learn>=1.5,<2

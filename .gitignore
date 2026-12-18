@@ -24,3 +24,9 @@ reports/tables/*
 *.pt
 *.onnx
 runs/
+mlruns/
+data/stratified_yolo/
+kaggle_build/
+kaggle_outputs/
+models/*.pt
+!models/README.md
