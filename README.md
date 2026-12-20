@@ -79,7 +79,9 @@ Both approaches were evaluated using the same dataset split to provide a consist
 - Model performance comparison.
 - Bounding box visualization.
 - Confidence score display.
-- Interactive Streamlit application.
+- Interactive Streamlit application with local checkpoint selection, camera capture, and side-by-side model comparison.
+- Downloadable annotated PNG images and detection CSV reports.
+- Configurable confidence, NMS IoU, and class-agnostic NMS settings.
 - Recycling guidance for detected waste categories.
 
 ---
@@ -499,6 +501,9 @@ Waste-Classification-Management/
 ├── tests/                  # Automated tests
 ├── requirements.txt
 ├── requirements-training.txt
+├── requirements-app.txt    # Inference-only dependencies
+├── setup_streamlit.bat     # Windows CPU environment setup
+├── run_streamlit.bat       # Local application launcher
 └── README.md
 ```
 
@@ -535,7 +540,7 @@ source .venv/bin/activate
 
 ### 4. Install Dependencies
 
-For training and application execution:
+For training (the application has a separate, lighter setup described below):
 
 ```bash
 python -m pip install -r requirements-training.txt
@@ -553,36 +558,42 @@ The reported experiments used Ultralytics version 8.4.248.
 
 ## Running the Application
 
-The project includes an interactive Streamlit application for waste detection.
+The Streamlit interface supports both trained waste detectors, real-time image inference, side-by-side comparisons, image upload or camera capture, class counts, bounding boxes, confidence scores, and recycling guidance. CPU-only inference is supported; no dataset download or retraining is needed.
 
-Start the application from the repository root:
+### 1. Confirm the Checkpoints
 
-```bash
-python -m streamlit run app/streamlit_app.py
+The model weights are intentionally excluded from Git. Obtain the trusted trained artifacts from the project team and place them under `models/`:
+
+| Model | Checkpoint Path | Training Image Size |
+|---|---|---:|
+| YOLOv8n (scratch) | `models/best.pt` | 416 |
+| YOLOv12s (fine-tuned) | `models/yolo12s_512.pt` | 512 |
+
+One or both checkpoints can be used. The app validates the six-class mapping before inference and only shows recorded checkpoint metrics when the file fingerprint matches the verified artifact.
+
+### 2. Install and Launch (Windows, CPU)
+
+Use Python 3.12 x64. From the repository root, run `setup_streamlit.bat` once to create an isolated `.venv-streamlit` environment and install CPU PyTorch, Ultralytics 8.4.248, and Streamlit. Then run `run_streamlit.bat` and open [http://127.0.0.1:8501](http://127.0.0.1:8501).
+
+Manual PowerShell equivalent:
+
+```powershell
+py -3.12 -m venv .venv-streamlit
+.\.venv-streamlit\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-streamlit\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+.\.venv-streamlit\Scripts\python.exe -m pip install -r requirements-app.txt
+.\.venv-streamlit\Scripts\python.exe -m streamlit run app/streamlit_app.py --server.address 127.0.0.1
 ```
 
-### Model Configuration
+### 3. Application Workflow
 
-The current application supports entering a custom model checkpoint path through the sidebar.
+1. Select a model or select both models to compare them on the same image.
+2. Upload a JPG, PNG, or WEBP image, or use the camera.
+3. Set confidence, inference size, and NMS IoU. The defaults are confidence 0.25, NMS IoU 0.40, and class-agnostic NMS enabled.
+4. Run detection, review bounding boxes and class counts, and download the annotated PNG or detection CSV.
+5. View recorded checkpoint validation metrics in the Model Performance tab.
 
-Use the following settings:
-
-| Model | Checkpoint Path | Recommended Input Size |
-|---|---|---:|
-| YOLOv8n | `models/best.pt` | 416 |
-| YOLOv12s | `models/yolo12s_512.pt` | 512 |
-
-The existing interface defaults to YOLOv8n and an input size of 640. Select the appropriate checkpoint and input size before inference.
-
-### Application Workflow
-
-1. Launch the Streamlit application.
-2. Select the model checkpoint path.
-3. Configure the inference image size.
-4. Adjust the confidence threshold.
-5. Upload a waste image.
-6. View detected objects and bounding boxes.
-7. Review the predicted categories and recycling guidance.
+Class-agnostic NMS may remove conflicting overlapping boxes but cannot correct a wrong class prediction; disabling it is useful when distinct objects overlap. Visual comparison on one image is not a benchmark. The checkpoint performance dashboard is separate from the independent evaluation results reported above.
 
 ### Python Inference Example
 
@@ -590,18 +601,19 @@ The existing interface defaults to YOLOv8n and an input size of 640. Select the 
 from ultralytics import YOLO
 
 model = YOLO("models/yolo12s_512.pt")
-
 results = model.predict(
     source="image.jpg",
     imgsz=512,
     conf=0.25,
-    save=True
+    iou=0.40,
+    agnostic_nms=True,
+    device="cpu",
+    save=True,
 )
-
 results[0].show()
 ```
 
-Replace `image.jpg` with the path to an input image.
+For implementation details, local verification, and application limitations, see the [Application Report](APPLICATION_REPORT.md).
 
 ---
 
