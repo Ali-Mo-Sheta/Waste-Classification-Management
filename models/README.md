@@ -6,6 +6,7 @@ After retrieving `experiment_artifacts.zip` from the Kaggle notebook output (`al
 
 ```
 models/best.pt
+yolo12s_512.pt
 ```
 
 `app/streamlit_app.py` automatically loads `models/best.pt` by default.
