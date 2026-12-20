@@ -747,7 +747,7 @@ python -m pytest -q
 |---|---|
 | Ali | [Ali-Mo-Sheta](https://github.com/Ali-Mo-Sheta) |
 | Eslam | [Eslam-Alrifay](https://github.com/Eslam-Alrifay) |
-| Basil | [Basil Talaba](https://github.com/Eslam-Alrifay) |
+| basel | [Basel Tolba](https://github.com/Eslam-Alrifay) |
 
 ## Supervisor
 
